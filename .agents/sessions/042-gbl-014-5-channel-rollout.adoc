@@ -1,0 +1,71 @@
+= Session 042 — GBL-014-5 / GBL-014-4 / GBL-013-10 (runner)
+:toc:
+
+:_date_: 2026-11-15
+:_borough_: New Jersey (runner-gradle, N3 — consommateur terminal)
+:_session_precedente_: 041 (GBL-013 US-6 : adoption bakery 0.0.39)
+:_statut_: ✅ rollout livré, CI verte
+
+== Contexte
+
+Session globale 229 (2026-11-15). Deux chantiers transverses touchent le
+borough :
+
+. **GBL-014-5** — le canal de publication devient une **propriété du build**
+   (`-Pchannel`, défaut `jitpack`), jamais une branche. Un tag `vX.Y.Z` sert le
+   même commit sur les deux canaux.
+. **GBL-014-4** — shim `conventions-plugin` `0.0.18 → 0.0.19`.
+. **GBL-013-10** — dernière LTS Node : actions `node24`-natives et image CI
+   `cccp-ci-base` rebâtie sur Node 26.13.1.
+
+Cadrages : `.agents/CADRAGE_EPIC_GBL_014_DUAL_CHANNEL.adoc` et
+`.agents/CADRAGE_EPIC_GBL_013_PORTABILITE_CI.adoc` (racine workspace).
+
+== Changements
+
+* `7aeae74` — **GBL-014-5** : `settings.gradle.kts` racine conditionnel sur
+  `providers.gradleProperty("channel").getOrElse("jitpack")`. Le catalogue `ws`
+  est **projeté par canal** — `education.cccp:workspace-catalog:0.0.136` en
+  `central`, `com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136`
+  en `jitpack` (une seule source de versions, zéro mélange). Le dépôt JitPack,
+  le shim conventions et le shim **bakery** (`0.0.39`) ne sont déclarés qu'en
+  `jitpack` ; le DRM suit le canal. `ci/run.sh` passe `-Pchannel="$channel"`
+  (`build -PsiteName=ci`). Note : consommateur terminal → pas de gate
+  `verifyChannel`.
+* `ba6437f` — **GBL-014-4** : shim `conventions-plugin` `0.0.18 → 0.0.19`
+  (settings racine). Aucun pin `0.0.20` disponible dans ce lot.
+* `eadfce1` — **GBL-013-10** : `actions/checkout@v4 → v7` et
+  `gradle/actions/setup-gradle@v4 → v6` (`test.yml`).
+* `67d455d` — **GBL-013-10** : image `cccp-ci-base` re-pinée
+  `sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f`
+  (Node 26.13.1).
+* Aucun code de production modifié ; aucun test exécuté en local
+  (Local = Build, Tests = CI).
+
+== Preuves CI
+
+| Commit | Workflow | Run | Résultat
+| `7aeae74` | `Test` | `43660614282` | ✅
+| `ba6437f` | `Test` | `43672580220` | ✅
+| `eadfce1` | `Test` | `43685741943` | ✅
+| `67d455d` | `Test` | `43690099909` | ✅
+
+Zéro secret, zéro publication, zéro bump de version.
+
+== Fichiers touchés
+
+* `settings.gradle.kts`
+* `ci/run.sh`
+* `.github/workflows/test.yml`
+
+== Reste à faire
+
+* **`RUN-I18N-ARTIFACT`** — prochain chantier actionnable (artefact i18n du
+  site déployé) ; aucun EPIC ouvert par ailleurs.
+* **Force Saxon `9.9.1-7`** conservée (défense diagrammes blancs) — ne pas
+  retirer sans preuve de non-régression.
+* Le root `PROMPT_REPRISE.adoc` (legacy CNV-17) pointe désormais vers
+  `.agents/PROMPT_REPRISE.adoc` (canonique).
+* Transverse : `bakery` (catalogue relabellé reverté), `container-provision` et
+  racines agrégateurs sans `verifyChannel`, Sonatype 130791 après reset
+  (GBL-014 US-6/US-7), GBL-013 US-7 (workflows `office` bloqués).

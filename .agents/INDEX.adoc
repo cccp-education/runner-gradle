@@ -5,6 +5,7 @@ _Regles absolues_ : voir `AGENT.adoc`
 _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 _DAG_ : N3 — Orchestration (Regle 4bis)
 
+_Derniere mise a jour_ : 2026-11-15 (Session 042 — **GBL-014-5** canal conditionnel (`-Pchannel`, défaut `jitpack`) + catalogue `ws` **projeté par canal**, **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** `checkout@v7` + `setup-gradle@v6` + image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 ; CI `Test` verte — `43660614282`, `43672580220`, `43685741943`, `43690099909`. Rapport `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`.)
 _Derniere mise a jour_ : 2026-11-14 (Session 041 — **GBL-013 US-6** ✅ — shim bakery → JitPack `0.0.39` (actions canoniques injectées par `pushCiMirror`) ; run `43515519584` VERT. Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.)
 
 _Derniere mise a jour_ : 2026-11-14 (Session 040 — **GBL-013 vague 2** ✅ — `ci/run.sh` (`build -PsiteName=ci`) + `test.yml` épinglé sur `cccpeducation/cccp-ci-base@sha256:4722c1bc…` ; run `43501404595` VERT. Rapport `.agents/sessions/040-gbl-013-wave2.adoc`.)

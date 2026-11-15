@@ -1,42 +1,11 @@
-= PROMPT_REPRISE — runner-gradle — Session 039 (close) — CNV-17 JitPack canal unique
-:session: 039
-:date: 2026-11-13
-:etat: TERMINÉE
-:epic_actif: CNV-17 (JitPack canal unique) — clôture documentaire
-:epic_suivant: maintenance consommateur terminal (RUN-I18N-ARTIFACT) — session 040
+= PROMPT_REPRISE — runner-gradle (pointeur)
 
-== Session 039 terminée — CNV-17 (JitPack canal unique)
+*Fichier canonique* : `.agents/PROMPT_REPRISE.adoc`.
 
-Décision pilote : « la totalité vers JitPack ». JitPack est le **canal unique**
-des artefacts publics ; Maven Central (nmcp) et le Gradle Plugin Portal ne sont
-plus publiés pour `foundry/public/**`. Un artefact = un canal = un nom = une
-version. `foundry/private/**` et `office/**` exclus.
+Dernière session : **042** (2026-11-15) — GBL-014-5 / GBL-014-4 / GBL-013-10
+(canal conditionnel `-Pchannel` défaut `jitpack`, catalogue `ws` projeté par
+canal, shim `conventions-plugin 0.0.19`, actions `node24`-natives, image
+`cccp-ci-base@sha256:03ead378…` Node 26.13.1). CI `Test` verte sur les
+4 commits. Rapport `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`.
 
-* Catalogue workspace `ws` servi par JitPack :
-  `com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136`.
-* Plateforme N0 forcée : `com.github.cccp-education.workspace-bom:workspace-bom:0.0.136`.
-* Shims `useModule` : `conventions-plugin:0.0.17` et `bakery-plugin:0.0.38`.
-* `bakery` vient de `alias(ws.plugins.bakery)` (plus de version en dur).
-* Force Saxon `9.9.1-7` conservée (défense diagrammes blancs).
-* Runner = consommateur terminal N3 : **aucune publication**. CI verte ;
-  aucun test local (Local = Build, Tests = CI). Zéro code Kotlin modifié.
-
-*Rapport* : `.agents/sessions/039-cnv-17-jitpack-channel.adoc`
-
-== Mission session 040 — maintenance consommateur terminal
-
-. Reprendre `RUN-I18N-ARTIFACT` : `reportTranslationArtifact` (rapport
-   d'artefact mesuré, pas un compteur de store).
-. Gate de déploiement : `deploySite` refuse un défaut d'artefact non documenté.
-. Vérifier que le déploiement i18n exécute toujours
-   `pagefind validateSearchIndex`.
-. Aucune publication : ne pas ajouter `publishToMavenLocal` (N3).
-
-== Rappels
-
-- Local = Build, Tests = CI : `./gradlew tasks`/`buildEnvironment` seulement
-- Ne pas commiter de pin vers une version non publiée sur JitPack
-- Ne pas lire les fichiers gitignorés
-- `-PsiteName` obligatoire pour les tâches de bake
-- Le shim JitPack `bakery` reste prioritaire tant que la version publiée du
-  catalogue n'est pas alignée
+Prochaine étape : `RUN-I18N-ARTIFACT` (aucun EPIC ouvert par ailleurs).

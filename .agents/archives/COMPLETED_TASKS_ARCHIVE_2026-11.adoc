@@ -36,4 +36,15 @@
 * Run `43515519584` VERT (commit `18b4149`).
 * Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 
+== S-042 — GBL-014-5 / GBL-014-4 / GBL-013-10 ✅
+
+* Canal conditionnel (`-Pchannel`, défaut `jitpack`) ; catalogue `ws` projeté
+  par canal, JitPack + shim conventions + shim bakery + DRM seulement en
+  `jitpack` ; `ci/run.sh -Pchannel` (`7aeae74`).
+* Shim `conventions-plugin 0.0.19` (`ba6437f`) ; `checkout@v7` +
+  `setup-gradle@v6` (`eadfce1`) ; image `cccp-ci-base@sha256:03ead378…`
+  Node 26.13.1 (`67d455d`).
+* CI `Test` verte sur les 4 commits (`43660614282` → `43690099909`).
+* Rapport `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`.
+
 

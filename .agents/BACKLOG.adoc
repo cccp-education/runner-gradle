@@ -76,3 +76,15 @@ bakery, plantuml) et refuse un déploiement non prouvé.
   justifié).
 * `RUN-I18N-ARTIFACT` reste le prochain chantier actionnable (session 040).
 * Rapport : `.agents/sessions/039-cnv-17-jitpack-channel.adoc`
+
+== Historique — Session 042 — GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
+
+* Canal conditionnel (`-Pchannel`, défaut `jitpack`) ; le catalogue `ws` est
+  projeté par canal (`education.cccp:workspace-catalog:0.0.136` en `central`
+  vs JitPack en `jitpack`) ; JitPack, shims conventions/bakery (`0.0.39`) et
+  DRM seulement en `jitpack` ; `ci/run.sh -Pchannel` (`7aeae74`).
+* Shim `conventions-plugin 0.0.19` (`ba6437f`) ; actions `node24`-natives et
+  image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 (`eadfce1`, `67d455d`).
+* Consommateur terminal N3 : aucune publication. CI `Test` verte sur les
+  4 commits. **✅ TERMINÉ (S-042)**.
+* Rapport : `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`

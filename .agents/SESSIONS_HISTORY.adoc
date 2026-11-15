@@ -3,6 +3,11 @@
 
 |===
 | Session | Date | Type | EPIC(s) | Score
+| 042
+| 2026-11-15
+| build/ci
+| **GBL-014-5 / GBL-014-4 / GBL-013-10** : canal conditionnel (`-Pchannel`, défaut `jitpack`) ; catalogue `ws` projeté par canal (`education.cccp:workspace-catalog:0.0.136` en `central` vs JitPack en `jitpack`) ; JitPack + shim conventions + shim bakery `0.0.39` + DRM seulement en `jitpack` ; `ci/run.sh -Pchannel` (`7aeae74`). Shim `conventions-plugin 0.0.19` (`ba6437f`). `checkout@v7` + `setup-gradle@v6` (`eadfce1`) ; image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 (`67d455d`). CI `Test` verte sur les 4 commits. Zéro code métier modifié, zéro test local. Rapport `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`.
+| 9/10 — runner-gradle: settings.gradle.kts + ci/run.sh + .github/workflows/test.yml.
 | 036
 | 2026-11-03
 | build/ops

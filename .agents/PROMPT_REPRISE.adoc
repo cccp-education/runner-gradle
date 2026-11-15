@@ -1,54 +1,50 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 042
-:date: 2026-11-14
-:etat: S-041 (2026-11-14) — **GBL-013 US-6** : shim bakery → JitPack `0.0.39` (actions canoniques injectées par `pushCiMirror`) ; run `43515519584` VERT. Aucun EPIC ouvert.
+:session: 043
+:date: 2026-11-15
+:etat: S-042 (2026-11-15) — **GBL-014-5 / GBL-014-4 / GBL-013-10** : canal conditionnel, catalogue `ws` projeté par canal, shim conventions `0.0.19`, actions `node24`-natives, image Node 26.13.1 ; CI `Test` verte sur les 4 commits. Aucun EPIC ouvert.
+
+== Session 042 — canal dual + shim + Node LTS
+
+* **GBL-014-5** : `settings.gradle.kts` conditionnel sur `-Pchannel` (défaut
+  `jitpack`) ; catalogue `ws` **projeté par canal** —
+  `education.cccp:workspace-catalog:0.0.136` en `central` vs JitPack en
+  `jitpack` ; JitPack + shim conventions + shim bakery (`0.0.39`) + DRM
+  seulement en `jitpack` ; `ci/run.sh` passe `-Pchannel` (`7aeae74`).
+* **GBL-014-4** : shim `conventions-plugin 0.0.18 → 0.0.19` (`ba6437f`).
+* **GBL-013-10** : `checkout@v7` + `setup-gradle@v6` (`eadfce1`) ; image
+  `cccp-ci-base@sha256:03ead378…` Node 26.13.1 (`67d455d`).
+* CI `Test` **verte** sur les 4 commits (`43660614282`, `43672580220`,
+  `43685741943`, `43690099909`). Rapport
+  `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`.
 
 == Session 041 — GBL-013 US-6 : adoption bakery 0.0.39
 
-* `education.cccp.bakery` → `bakery-plugin:0.0.39` (JitPack).
-* `pushCiMirror` injecte les 3 actions canoniques `office/.github/actions/` ;
-  les overlays `.ci-mirror` ne les dupliquent plus.
-* Run `43515519584` VERT (commit `18b4149`). Rapport
-  `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
+`education.cccp.bakery` → `bakery-plugin:0.0.39` (JitPack) ; `pushCiMirror`
+injecte les 3 actions canoniques `office/.github/actions/` ; les overlays
+`.ci-mirror` ne les dupliquent plus. Run `43515519584` VERT (commit `18b4149`).
+Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 
 == Session 040 — GBL-013 vague 2 : CI sur l'image de runtime
 
-* `ci/run.sh` (`fast`/`test` = `./gradlew build -PsiteName=ci`).
-* Adapter : `container:` épinglé, `setup-java` supprimé, `ci/run.sh test`.
-* Run `43501404595` VERT (commit `a87f285`). Rapport
-  `.agents/sessions/040-gbl-013-wave2.adoc`.
+`ci/run.sh` (`fast`/`test` = `./gradlew build -PsiteName=ci`) ; adapter
+`container:` épinglé, `setup-java` supprimé. Run `43501404595` VERT
+(commit `a87f285`). Rapport `.agents/sessions/040-gbl-013-wave2.adoc`.
 
-== Session 036 — pin catalog/BOM 0.0.111 + CI ressuscitée
+== État
 
-**Deux re-pins** (suite des releases amont) : `0.0.100` = bakery 0.0.27
-(document 0.0.24, plantuml 0.0.10, codebase 0.0.18) puis `0.0.101` = document
-0.0.25 + bakery 0.0.28. `settings.gradle.kts` (catalog) et `build.gradle.kts`
-(`force workspace-bom`) alignés ; force Saxon 9.9.1-7 conservée. Preuve : `build
--PsiteName=ci` VERT + bake réel cheroliv.com VERT.
+* Consommateur terminal N3 : aucune publication d'artefact.
+* **Force Saxon `9.9.1-7`** conservée (défense diagrammes blancs) — ne pas
+  retirer sans preuve de non-régression.
+* `RUN-I18N-ARTIFACT` : prochain chantier actionnable.
+* Working tree propre ; CI verte au dernier commit (`67d455d`).
 
-**CI** : le workflow `Test` était rouge depuis ≥ 2026-10-11 — `./gradlew build`
-sans `-PsiteName` → `GradleException` en configuration. Correctif : JDK 24 → 25
-+ `-PsiteName=ci`. Run vert `0bdc5fc`. Rapport
-`.agents/sessions/035-catalog-0.0.101-ci-jdk25.adoc`.
+== Rappels
 
-== Session 033 — force Saxon 9.9.1-7 (fix D1 CHE-DIAGRAM, SVG blancs)
-
-**Cause racine prouvée** : `net.sf.saxon:Saxon-HE:11.4` (tiré par
-`document-plugin → epubcheck:5.2.1`) sérialise les SVG PlantUML avec `xmlns=''`
-(éléments `<title>`/`<defs>`/`<g>`) + entités **hex** (`&#xe8;`) → le navigateur ne
-peint plus → **blanc uniforme**. Saxon **9.9.1-7** produit des entités décimales
-(`&#232;`) et un SVG correct.
-
-* Reproduit en **bake frais** (cache `.asciidoctor/` vidé — sinon le cache masque).
-* `force("net.sf.saxon:Saxon-HE:9.9.1-7")` dans le `buildscript` du runner.
-* Preuve : `xmlns=''` ×0 sur les 5 diagrammes de 0125 ; rendu navigateur σ=8697
-  (visible) vs σ=0 (blanc) avant.
-
-**Reste** : porter le force dans **bakery** (source, pour tout consommateur) +
-garde anti-drift. Le runner suffit pour la CI (elle invoque `engine:./gradlew bake`).
-
-== Session 032 — re-pin catalog/BOM 0.0.69 (fix D2 CHE-DIAGRAM)
-
-* `settings.gradle.kts` : catalog `0.0.65 → 0.0.69` ; `force("...workspace-bom:0.0.69")`.
-* Preuve `buildEnvironment` : bakery-plugin `0.0.23` → document-plugin `0.0.21`
-  (porte le fix `escapeNewlines` de PLT-DIAGRAM-OWNERSHIP US-4-C).
+* **Local = Build, Tests = CI** : compiler/builder uniquement ; jamais
+  `test`/`check` local.
+* Canal = propriété du build (`-Pchannel=central|jitpack`, défaut `jitpack`),
+  jamais une branche ; zéro mélange de coordonnées dans un même catalogue.
+* Un artefact = un canal = un nom = une version ; bump **avant** le tag.
+* Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
+* Commit/push autorisés ; indexer explicitement les fichiers de sa session
+  (jamais `git add -A` en cas de session parallèle).
