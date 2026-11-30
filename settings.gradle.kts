@@ -3,7 +3,7 @@ pluginManagement.repositories.mavenCentral()
 pluginManagement.repositories.gradlePluginPortal()
 
 // GBL-014 — the publication channel is a build property, never a branch.
-val publicationChannel = providers.gradleProperty("channel").getOrElse("jitpack")
+val publicationChannel = providers.gradleProperty("channel").getOrElse("central")
 
 // ── MEM-CAT-ROLLOUT-5 — Catalog workspace served by JitPack (CNV-17) ──
 dependencyResolutionManagement {
