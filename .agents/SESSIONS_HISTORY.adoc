@@ -270,4 +270,6 @@ Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 
 [2026-12-01] Session 043 — adoption `bakery-plugin 0.0.42` (workspace-catalog 0.0.142). `settings.gradle.kts` pin central `0.0.136 → 0.0.142` (branche jitpack legacy inchangée) → `ws.plugins.bakery` = 0.0.42 (fixes BKY-ARTICLE-IMAGES + option Qwen-Image). Preuve `buildEnvironment` (`bakery-plugin:0.0.42` + `workspace-bom:0.0.142`). CI `Test` verte `46573807263` (commit `7bea34b`) — débloque la CI rouge préexistante du pin `0.0.136` (non résolu depuis Central). Consommateur terminal, aucune publication. Rapport `.agents/sessions/043-adoption-bakery-0.0.42.adoc`.
 
+[2026-12-01] Session 044 — adoption `bakery-plugin 0.0.43` (workspace-catalog 0.0.144). `settings.gradle.kts` pin central `0.0.142 → 0.0.144` (branche jitpack legacy inchangée), shim dormant `bakery 0.0.39 → 0.0.43` ; `build.gradle.kts` force BOM `education.cccp:workspace-bom:0.0.144`. Preuve `buildEnvironment` (`bakery-plugin:0.0.43` + `workspace-bom:0.0.144`) ; CI `Test` **verte** `46694587018` (commit `f24f394`). Bakes réels via runner : `cccp.education`, `cheroliv.com`, `talaria.school` **BUILD SUCCESSFUL** ×3. Consommateur terminal, aucune publication. Rapport `.agents/sessions/044-adoption-bakery-0.0.43.adoc`.
+
 

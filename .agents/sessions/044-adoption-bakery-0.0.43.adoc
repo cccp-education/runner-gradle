@@ -1,0 +1,43 @@
+= Session 044 — Adoption `workspace-catalog 0.0.144` + `bakery-plugin 0.0.43`
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: build
+
+== Mission
+
+Prochaine étape de la release bakery S-289 : adopter `bakery 0.0.43` (correctifs
+S-288 : templates par défaut `*.thyme`, `generateSite` depuis le JAR) et le
+catalogue `v0.0.144` chez le consommateur N3.
+
+== Changements
+
+* `settings.gradle.kts` : pin central `workspace-catalog:0.0.142 → 0.0.144`
+  (branche `jitpack` legacy inchangée) ; shim dormant `bakery-plugin:0.0.39 →
+  0.0.43`.
+* `build.gradle.kts` : le `force` classpath BOM passe de la coordonnée JitPack
+  `com.github…:workspace-bom:0.0.136` à `education.cccp:workspace-bom:0.0.144`
+  (canal central, commentaire réaligné).
+
+== Preuves
+
+* `./gradlew buildEnvironment -Pchannel=central` :
+  `education.cccp:bakery-plugin:0.0.43` + `education.cccp:workspace-bom:0.0.144`.
+* `./gradlew help -Pchannel=central` VERT.
+* **CI `Test` `46694587018` VERTE** (commit `f24f394`).
+* Bakes réels des 3 sites statiques via runner avec le nouveau bakery :
+  `cccp.education` (~40 s), `cheroliv.com` (~1 min 08), `talaria.school`
+  (~33 s) → **BUILD SUCCESSFUL** ×3.
+
+== Notes
+
+* Runner = consommateur terminal N3, aucune publication.
+* Force Saxon `9.9.1-7` conservée (défense diagrammes blancs).
+* Les sites n'ont pas de pin bakery propre : ils consomment runner `main`
+  (workflows `office/.github/workflows/deploy-*`), donc l'adoption runner couvre
+  les trois sites.
+
+== Suite (S-045)
+
+* `RUN-I18N-ARTIFACT` (chantier actionnable).
+* Rollout transverse `conventions 0.0.22` (~127 pins) — ABIDJAN.

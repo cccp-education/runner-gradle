@@ -19,3 +19,17 @@
 === Prochaine session (044)
 * `RUN-I18N-ARTIFACT` ; rollout `conventions-plugin 0.0.21` non applicable ici
   (runner n'applique pas `education.cccp.build.*`).
+
+== Session 044 — 2026-12-01 — adoption `bakery-plugin 0.0.43` / catalogue 0.0.144
+
+* `settings.gradle.kts` : pin central `0.0.142 → 0.0.144`, shim dormant
+  `bakery 0.0.39 → 0.0.43`. `build.gradle.kts` : force BOM
+  `education.cccp:workspace-bom:0.0.144`.
+* Preuve : `buildEnvironment` → `bakery-plugin:0.0.43` + `workspace-bom:0.0.144` ;
+  CI `Test` verte `46694587018` (commit `f24f394`).
+* Bakes réels via runner : `cccp.education`, `cheroliv.com`, `talaria.school`
+  → BUILD SUCCESSFUL.
+* Consommateur terminal, aucune publication.
+
+=== Prochaine session (045)
+* `RUN-I18N-ARTIFACT` ; rollout `conventions-plugin 0.0.22` (ABIDJAN).

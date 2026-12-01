@@ -1,24 +1,26 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 044
+:session: 045
 :date: 2026-12-01
-:etat: S-043 (2026-12-01) — **adoption `bakery-plugin 0.0.42`** via `workspace-catalog 0.0.142` ; CI rouge préexistante (pin `0.0.136` non résolu) **débloquée**.
+:etat: S-044 (2026-12-01) — **adoption `bakery-plugin 0.0.43`** via `workspace-catalog 0.0.144` ; CI `Test` verte `46694587018` ; bakes réels des 3 sites verts.
 :epic_actif: aucun
 
-== Session 043 — adoption bakery 0.0.42
+== Session 044 — adoption bakery 0.0.43
 
-* `settings.gradle.kts` : pin central `workspace-catalog:0.0.136 → 0.0.142`
-  (branche `jitpack` legacy inchangée). `ws.plugins.bakery` = `0.0.42`
-  (fixes BKY-ARTICLE-IMAGES + option Qwen-Image).
-* Preuve : `./gradlew buildEnvironment` → `bakery-plugin:0.0.42` +
-  `workspace-bom:0.0.142` ; CI `Test` **verte** `46573807263` (commit `7bea34b`).
-* Effet de bord positif : la CI était **rouge** au commit `32b4c42`
-  (`Could not resolve workspace-catalog:0.0.136`) — corrigée.
-* Rapport `.agents/sessions/043-adoption-bakery-0.0.42.adoc`.
+* `settings.gradle.kts` : pin central `workspace-catalog:0.0.142 → 0.0.144`
+  (branche `jitpack` legacy inchangée) ; shim dormant `bakery-plugin:0.0.39 →
+  0.0.43`.
+* `build.gradle.kts` : force classpath BOM `com.github…:workspace-bom:0.0.136 →
+  education.cccp:workspace-bom:0.0.144`.
+* Preuve : `buildEnvironment` → `bakery-plugin:0.0.43` +
+  `workspace-bom:0.0.144` ; CI `Test` **verte** `46694587018` (commit `f24f394`).
+* Bakes réels via runner (nouveau bakery) : `cccp.education`, `cheroliv.com`,
+  `talaria.school` → **BUILD SUCCESSFUL** ×3.
+* Rapport `.agents/sessions/044-adoption-bakery-0.0.43.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
 * **Force Saxon `9.9.1-7`** conservée (défense diagrammes blancs).
 * `RUN-I18N-ARTIFACT` : prochain chantier actionnable.
-* Rollout `conventions-plugin 0.0.21` (défaut canal central) non fait ici
-  (runner n'applique pas `education.cccp.build.*`).
+* Rollout `conventions-plugin 0.0.22` non fait ici (runner n'applique pas
+  `education.cccp.build.*`).
