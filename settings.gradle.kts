@@ -15,7 +15,7 @@ dependencyResolutionManagement {
             // GBL-014 — one catalogue per channel, same versions (no mixing).
             from(
                 if (publicationChannel == "central") {
-                    "education.cccp:workspace-catalog:0.0.142"
+                    "education.cccp:workspace-catalog:0.0.144"
                 } else {
                     "com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136"
                 },
@@ -36,7 +36,7 @@ if (publicationChannel == "jitpack") {
             // CNV-16 — bakery 0.0.36 (BKY-CI-MIRROR / pushCiMirror) is served from
             // JitPack (Central quota blocked, Portal not the pilot target).
             requested.id.id == "education.cccp.bakery" ->
-                useModule("com.github.cccp-education.bakery-gradle:bakery-plugin:0.0.39")
+                useModule("com.github.cccp-education.bakery-gradle:bakery-plugin:0.0.43")
         }
     }
 }
