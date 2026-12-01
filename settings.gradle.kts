@@ -15,7 +15,7 @@ dependencyResolutionManagement {
             // GBL-014 — one catalogue per channel, same versions (no mixing).
             from(
                 if (publicationChannel == "central") {
-                    "education.cccp:workspace-catalog:0.0.136"
+                    "education.cccp:workspace-catalog:0.0.142"
                 } else {
                     "com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136"
                 },
