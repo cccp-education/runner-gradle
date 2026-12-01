@@ -268,4 +268,6 @@ Shim `settings.gradle.kts` → `com.github.cccp-education.bakery-gradle:bakery-p
 `office/.github/actions/`. Run `43515519584` **VERT** (commit `18b4149`).
 Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 
+[2026-12-01] Session 043 — adoption `bakery-plugin 0.0.42` (workspace-catalog 0.0.142). `settings.gradle.kts` pin central `0.0.136 → 0.0.142` (branche jitpack legacy inchangée) → `ws.plugins.bakery` = 0.0.42 (fixes BKY-ARTICLE-IMAGES + option Qwen-Image). Preuve `buildEnvironment` (`bakery-plugin:0.0.42` + `workspace-bom:0.0.142`). CI `Test` verte `46573807263` (commit `7bea34b`) — débloque la CI rouge préexistante du pin `0.0.136` (non résolu depuis Central). Consommateur terminal, aucune publication. Rapport `.agents/sessions/043-adoption-bakery-0.0.42.adoc`.
+
 

@@ -1,0 +1,21 @@
+= Archive des tâches complétées — Décembre 2026
+
+== Session 043 — 2026-12-01 — adoption bakery-plugin 0.0.42
+
+=== Fait
+* `settings.gradle.kts` : pin central `workspace-catalog:0.0.136 → 0.0.142`
+  (branche `jitpack` legacy inchangée, JitPack désactivé).
+* `ws.plugins.bakery` = `bakery-plugin 0.0.42` (fixes BKY-ARTICLE-IMAGES +
+  option Qwen-Image).
+* Preuve : `./gradlew buildEnvironment` → `bakery-plugin:0.0.42` +
+  `workspace-bom:0.0.142`.
+* CI `Test` **verte** `46573807263` (commit `7bea34b`).
+
+=== Effet de bord
+* Débloque la CI **rouge** préexistante au commit `32b4c42`
+  (`Could not resolve education.cccp:workspace-catalog:0.0.136` — JitPack-era,
+  absent de Central).
+
+=== Prochaine session (044)
+* `RUN-I18N-ARTIFACT` ; rollout `conventions-plugin 0.0.21` non applicable ici
+  (runner n'applique pas `education.cccp.build.*`).

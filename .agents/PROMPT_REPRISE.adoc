@@ -1,50 +1,24 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 043
-:date: 2026-11-15
-:etat: S-042 (2026-11-15) — **GBL-014-5 / GBL-014-4 / GBL-013-10** : canal conditionnel, catalogue `ws` projeté par canal, shim conventions `0.0.19`, actions `node24`-natives, image Node 26.13.1 ; CI `Test` verte sur les 4 commits. Aucun EPIC ouvert.
+:session: 044
+:date: 2026-12-01
+:etat: S-043 (2026-12-01) — **adoption `bakery-plugin 0.0.42`** via `workspace-catalog 0.0.142` ; CI rouge préexistante (pin `0.0.136` non résolu) **débloquée**.
+:epic_actif: aucun
 
-== Session 042 — canal dual + shim + Node LTS
+== Session 043 — adoption bakery 0.0.42
 
-* **GBL-014-5** : `settings.gradle.kts` conditionnel sur `-Pchannel` (défaut
-  `jitpack`) ; catalogue `ws` **projeté par canal** —
-  `education.cccp:workspace-catalog:0.0.136` en `central` vs JitPack en
-  `jitpack` ; JitPack + shim conventions + shim bakery (`0.0.39`) + DRM
-  seulement en `jitpack` ; `ci/run.sh` passe `-Pchannel` (`7aeae74`).
-* **GBL-014-4** : shim `conventions-plugin 0.0.18 → 0.0.19` (`ba6437f`).
-* **GBL-013-10** : `checkout@v7` + `setup-gradle@v6` (`eadfce1`) ; image
-  `cccp-ci-base@sha256:03ead378…` Node 26.13.1 (`67d455d`).
-* CI `Test` **verte** sur les 4 commits (`43660614282`, `43672580220`,
-  `43685741943`, `43690099909`). Rapport
-  `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`.
-
-== Session 041 — GBL-013 US-6 : adoption bakery 0.0.39
-
-`education.cccp.bakery` → `bakery-plugin:0.0.39` (JitPack) ; `pushCiMirror`
-injecte les 3 actions canoniques `office/.github/actions/` ; les overlays
-`.ci-mirror` ne les dupliquent plus. Run `43515519584` VERT (commit `18b4149`).
-Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
-
-== Session 040 — GBL-013 vague 2 : CI sur l'image de runtime
-
-`ci/run.sh` (`fast`/`test` = `./gradlew build -PsiteName=ci`) ; adapter
-`container:` épinglé, `setup-java` supprimé. Run `43501404595` VERT
-(commit `a87f285`). Rapport `.agents/sessions/040-gbl-013-wave2.adoc`.
+* `settings.gradle.kts` : pin central `workspace-catalog:0.0.136 → 0.0.142`
+  (branche `jitpack` legacy inchangée). `ws.plugins.bakery` = `0.0.42`
+  (fixes BKY-ARTICLE-IMAGES + option Qwen-Image).
+* Preuve : `./gradlew buildEnvironment` → `bakery-plugin:0.0.42` +
+  `workspace-bom:0.0.142` ; CI `Test` **verte** `46573807263` (commit `7bea34b`).
+* Effet de bord positif : la CI était **rouge** au commit `32b4c42`
+  (`Could not resolve workspace-catalog:0.0.136`) — corrigée.
+* Rapport `.agents/sessions/043-adoption-bakery-0.0.42.adoc`.
 
 == État
 
-* Consommateur terminal N3 : aucune publication d'artefact.
-* **Force Saxon `9.9.1-7`** conservée (défense diagrammes blancs) — ne pas
-  retirer sans preuve de non-régression.
+* Consommateur terminal N3, aucune publication.
+* **Force Saxon `9.9.1-7`** conservée (défense diagrammes blancs).
 * `RUN-I18N-ARTIFACT` : prochain chantier actionnable.
-* Working tree propre ; CI verte au dernier commit (`67d455d`).
-
-== Rappels
-
-* **Local = Build, Tests = CI** : compiler/builder uniquement ; jamais
-  `test`/`check` local.
-* Canal = propriété du build (`-Pchannel=central|jitpack`, défaut `jitpack`),
-  jamais une branche ; zéro mélange de coordonnées dans un même catalogue.
-* Un artefact = un canal = un nom = une version ; bump **avant** le tag.
-* Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
-* Commit/push autorisés ; indexer explicitement les fichiers de sa session
-  (jamais `git add -A` en cas de session parallèle).
+* Rollout `conventions-plugin 0.0.21` (défaut canal central) non fait ici
+  (runner n'applique pas `education.cccp.build.*`).

@@ -1,0 +1,32 @@
+= Session 043 — adoption bakery-plugin 0.0.42 (workspace-catalog 0.0.142)
+:session: 043
+:date: 2026-12-01
+:type: adoption consommateur (B de la séquence A → C → B)
+:statut: TERMINEE
+
+== Contexte
+
+Le consommateur N3 (runner) déléguait le rendu du site à `bakery-plugin` via
+`alias(ws.plugins.bakery)`. Le pin central du catalogue était `0.0.136`
+(JitPack-era), **non résolu depuis Central** → CI `Test` rouge au commit
+`32b4c42` (`Could not resolve education.cccp:workspace-catalog:0.0.136`).
+Adoption de `bakery-plugin 0.0.42` (fixes BKY-ARTICLE-IMAGES + option
+Qwen-Image) via `workspace-catalog 0.0.142`.
+
+== Livré
+
+* `settings.gradle.kts` : pin central `workspace-catalog:0.0.136 → 0.0.142`
+  (branche `jitpack` legacy inchangée — JitPack désactivé).
+* Effet unique : `ws.plugins.bakery` = `bakery-plugin 0.0.42` (aucun autre
+  `ws.*` consommé par runner).
+
+== Preuve (Local = Build, Tests = CI)
+
+* `./gradlew buildEnvironment` → `education.cccp:bakery-plugin:0.0.42` +
+  `workspace-bom:0.0.142` résolus.
+* CI `Test` **verte** `46573807263` (commit `7bea34b`) — **débloque** la CI
+  rouge préexistante du pin `0.0.136`.
+
+== Publication
+
+Aucune (consommateur terminal N3).
