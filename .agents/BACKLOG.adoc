@@ -4,7 +4,8 @@
 :toclevels: 3
 :icons: font
 
-_Dernière mise à jour : 2026-12-01 (S-044 — adoption `bakery-plugin 0.0.43` via `workspace-catalog 0.0.144` (pin central `0.0.142 → 0.0.144`, force BOM `0.0.144`, shim dormant `0.0.43`) ; CI `Test` verte `46694587018` ; bakes réels `cccp.education`/`cheroliv.com`/`talaria.school`. Consommateur terminal, aucune publication.)_
+_Dernière mise à jour : 2026-12-01 (S-045 — adoption `workspace-catalog 0.0.146` (document 0.0.31, garde source-fallback) ; `document-plugin 0.0.30 -> 0.0.31` ; CI `Test` verte `46729788700` ; test réel « un bloc » arabe valide.)_
+_Antérieure : 2026-12-01 (S-044 — adoption `bakery-plugin 0.0.43` via `workspace-catalog 0.0.144` (pin central `0.0.142 → 0.0.144`, force BOM `0.0.144`, shim dormant `0.0.43`) ; CI `Test` verte `46694587018` ; bakes réels `cccp.education`/`cheroliv.com`/`talaria.school`. Consommateur terminal, aucune publication.)_
 _Antérieure : 2026-12-01 (S-043 — adoption `bakery-plugin 0.0.42` via `workspace-catalog 0.0.142` ; CI rouge du pin `0.0.136` non résolu **débloquée**.)_
 _Dernière mise à jour : 2026-11-13 (S-039 — CNV-17 JitPack canal unique : catalogue `ws`/plateforme `0.0.136`, shims `conventions-plugin:0.0.17` + `bakery-plugin:0.0.38`. Consommateur terminal, aucune publication.)_
 _Antérieure : 2026-11-10 (S-038 — shim JitPack `education.cccp.bakery` → `bakery-plugin 0.0.38`, BKY-CI-MIRROR / `pushCiMirror`.)_

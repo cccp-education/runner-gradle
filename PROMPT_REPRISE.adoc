@@ -2,12 +2,10 @@
 
 *Fichier canonique* : `.agents/PROMPT_REPRISE.adoc`.
 
-Dernière session : **044** (2026-12-01) — adoption **`bakery-plugin 0.0.43`** via
-`workspace-catalog 0.0.144` (pin central `0.0.142 → 0.0.144`, shim dormant
-`bakery 0.0.39 → 0.0.43`, force BOM `0.0.144`) ; CI `Test` verte `46694587018`
-(commit `f24f394`) ; bakes réels `cccp.education`, `cheroliv.com`,
-`talaria.school` **BUILD SUCCESSFUL** avec le nouveau bakery. Rapport
-`.agents/sessions/044-adoption-bakery-0.0.43.adoc`.
+Dernière session : **045** (2026-12-01) — adoption **`workspace-catalog 0.0.146`**
+(document **0.0.31**, garde source-fallback) ; `document-plugin 0.0.30 -> 0.0.31`,
+`bakery 0.0.43`, `plantuml 0.0.16` ; CI `Test` verte `46729788700` (commit
+`25ca82d`) ; test réel « un bloc » arabe valide. Rapport
+`.agents/sessions/045-adoption-catalog-0.0.146-document-0.0.31.adoc`.
 
-Prochaine étape : `RUN-I18N-ARTIFACT` ; rollout transverse
-`conventions-plugin 0.0.22` (ABIDJAN).
+Prochaine étape : reprise cheroliv `ar` fichier par fichier (46 blocs PENDING).

@@ -1,0 +1,33 @@
+= Session 045 — Adoption `workspace-catalog 0.0.146` (document 0.0.31)
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: build
+
+== Mission
+
+Activer dans le runner la garde source-fallback livrée par `document-plugin
+0.0.31`, pour que les traductions cheroliv ne puissent plus écraser une variante
+validée par le texte source.
+
+== Changements
+
+* `settings.gradle.kts` : pin central `workspace-catalog:0.0.144 → 0.0.146`.
+* `build.gradle.kts` : `force("education.cccp:workspace-bom:0.0.144") →
+  `0.0.146``.
+
+== Preuves
+
+* `./gradlew buildEnvironment -Pchannel=central` :
+  `bakery-plugin:0.0.43`, `document-plugin:0.0.30 -> 0.0.31`,
+  `plantuml-plugin:0.0.16`, `workspace-bom:0.0.146`.
+* **CI `Test` `46729788700` VERTE** (commit `25ca82d`).
+* Test réel « un bloc » via runner + document 0.0.31 : sortie arabe valide,
+  garde non déclenché (cheroliv `/tmp`).
+* Lot `ar` cheroliv : 8 articles traduits + front matter réparé avant l'arrêt du
+  batch ; 46 blocs restent `PENDING`.
+
+== Notes
+
+* Runner = consommateur terminal N3, aucune publication.
+* Force Saxon `9.9.1-7` conservée.

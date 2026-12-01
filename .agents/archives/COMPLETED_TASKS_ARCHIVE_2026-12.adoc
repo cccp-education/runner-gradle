@@ -33,3 +33,10 @@
 
 === Prochaine session (045)
 * `RUN-I18N-ARTIFACT` ; rollout `conventions-plugin 0.0.22` (ABIDJAN).
+
+== Session 045 — 2026-12-01 — adoption catalogue 0.0.146 (document 0.0.31)
+
+* Pin catalogue `0.0.144 → 0.0.146`, force BOM `0.0.146`.
+* `document-plugin 0.0.30 -> 0.0.31` (garde source-fallback active).
+* CI `Test` verte `46729788700` (commit `25ca82d`).
+* Test réel « un bloc » arabe valide ; lot cheroliv `ar` partiel.

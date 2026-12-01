@@ -1,26 +1,21 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 045
+:session: 046
 :date: 2026-12-01
-:etat: S-044 (2026-12-01) — **adoption `bakery-plugin 0.0.43`** via `workspace-catalog 0.0.144` ; CI `Test` verte `46694587018` ; bakes réels des 3 sites verts.
+:etat: S-045 (2026-12-01) — **adoption `workspace-catalog 0.0.146`** (document **0.0.31**, garde source-fallback) ; CI `Test` verte `46729788700`.
 :epic_actif: aucun
 
-== Session 044 — adoption bakery 0.0.43
+== Session 045 — adoption catalogue 0.0.146 (document 0.0.31)
 
-* `settings.gradle.kts` : pin central `workspace-catalog:0.0.142 → 0.0.144`
-  (branche `jitpack` legacy inchangée) ; shim dormant `bakery-plugin:0.0.39 →
-  0.0.43`.
-* `build.gradle.kts` : force classpath BOM `com.github…:workspace-bom:0.0.136 →
-  education.cccp:workspace-bom:0.0.144`.
-* Preuve : `buildEnvironment` → `bakery-plugin:0.0.43` +
-  `workspace-bom:0.0.144` ; CI `Test` **verte** `46694587018` (commit `f24f394`).
-* Bakes réels via runner (nouveau bakery) : `cccp.education`, `cheroliv.com`,
-  `talaria.school` → **BUILD SUCCESSFUL** ×3.
-* Rapport `.agents/sessions/044-adoption-bakery-0.0.43.adoc`.
+* `settings.gradle.kts` : pin central `0.0.144 → 0.0.146`.
+* `build.gradle.kts` : force BOM `education.cccp:workspace-bom:0.0.146`.
+* Preuve : `buildEnvironment` → `bakery 0.0.43`, `document 0.0.31`,
+  `plantuml 0.0.16`, `workspace-bom 0.0.146` ; CI `Test` **verte** `46729788700`
+  (commit `25ca82d`).
+* Test réel « un bloc » avec le garde actif : sortie arabe valide.
+* Rapport `.agents/sessions/045-adoption-catalog-0.0.146-document-0.0.31.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
-* **Force Saxon `9.9.1-7`** conservée (défense diagrammes blancs).
-* `RUN-I18N-ARTIFACT` : prochain chantier actionnable.
-* Rollout `conventions-plugin 0.0.22` non fait ici (runner n'applique pas
-  `education.cccp.build.*`).
+* Force Saxon `9.9.1-7` conservée.
+* Cheroliv : lot `ar` en cours (8 articles validés, 46 blocs `PENDING`).
