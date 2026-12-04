@@ -1,0 +1,24 @@
+= Session 050 — adoption catalogue/BOM 0.0.164
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: PLT-SPLIT-SURFACES / C6
+
+== Livré
+
+* `settings.gradle.kts` : catalogue `0.0.163 → 0.0.164`.
+* `build.gradle.kts` : force BOM `0.0.164` (plantuml **`0.0.22`**,
+  document `0.0.37`, bakery `0.0.51` inchangé).
+* Preuve `buildEnvironment` : `plantuml-plugin:0.0.21 -> 0.0.22`,
+  `workspace-bom:0.0.163 -> 0.0.164`.
+* Commit `4921a63`.
+
+== Contexte
+
+Le port plantuml `0.0.22` (découpage labels/notes/parenthèses) doit atteindre les
+sites via le runner N3. cheroliv.com : re-run `zh` (0123 résolu, 0104 PENDING),
+suites VERT, bake VERT.
+
+== Suivant
+
+* Suivre le prochain catalogue/BOM ; vérifier un bake réel après chaque adoption.

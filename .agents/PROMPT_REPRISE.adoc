@@ -1,27 +1,26 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 050
+:session: 051
 :date: 2026-12-04
-:etat: ✅ S-049 — adoption `workspace-catalog/BOM 0.0.163` (plantuml 0.0.21, document 0.0.37).
+:etat: ✅ S-050 — adoption `workspace-catalog/BOM 0.0.164` (plantuml 0.0.22, document 0.0.37).
 :epic_actif: aucun
 :epic_suivant: à cadrer avec le pilote
 
-== Session 049 — adoption 0.0.163
+== Session 050 — adoption 0.0.164
 
-* `settings.gradle.kts` : catalogue `0.0.161 → 0.0.163`.
-* `build.gradle.kts` : force BOM `0.0.163` (plantuml `0.0.21`, document
-  `0.0.37` ; bakery `0.0.51` inchangé).
-* Preuve `buildEnvironment` : plantuml `0.0.20 -> 0.0.21`.
-* cheroliv.com : `bakeLocalSite` vert (21 variantes, 104 pages, 92 baseline,
-  aucune nouvelle).
-* Commit `0a9d3e9` ; rapport `.agents/sessions/049-adoption-0.0.163.adoc`.
+* `settings.gradle.kts` : catalogue `0.0.163 → 0.0.164`.
+* `build.gradle.kts` : force BOM `0.0.164` (plantuml `0.0.22`, document `0.0.37`
+  ; bakery `0.0.51` inchangé).
+* Preuve `buildEnvironment` : plantuml `0.0.21 -> 0.0.22`.
+* cheroliv.com : `zh` re-run (0123 résolu, 0104 PENDING), suites VERT, bake VERT.
+* Commit `4921a63` ; rapport `.agents/sessions/050-adoption-0.0.164.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
 * Force Saxon `9.9.1-7` conservée.
-* cheroliv.com : 21/21 langues convergées (S-100) ; reste campagnes de contenu.
+* cheroliv.com : reste campagne résidu (465 articles) + 399 divergents.
 
-== Mission S-050
+== Mission S-051
 
 1. Suivre les prochains catalogues/BOM (pins).
 2. Vérifier un bake réel après chaque adoption (`bake` + `bakeVariants`).
