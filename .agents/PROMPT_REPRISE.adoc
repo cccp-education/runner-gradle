@@ -1,26 +1,28 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 047
+:session: 048
 :date: 2026-12-04
-:etat: ✅ S-046 — adoption `workspace-catalog/BOM 0.0.158` (document `0.0.36`, bakery `0.0.50`) ; CI `Test` verte `47166558395`.
-:epic_actif: RUN-BKY-051 (adoption bakery 0.0.51, dépend de bakery)
+:etat: ✅ S-047 — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` ; CI `Test` verte `47254861621`.
+:epic_actif: aucun (`RUN-BKY-051` TERMINÉ)
+:epic_suivant: à cadrer avec le pilote
 
-== Session 046 — adoption catalogue 0.0.158
+== Session 047 — adoption 0.0.159
 
-* `settings.gradle.kts` : `workspace-catalog 0.0.157 → 0.0.158`.
-* `build.gradle.kts` : force BOM `0.0.158`.
-* CI `Test` `47166558395` **VERTE** (commit `610756a`).
-* Cadrage `RUN-BKY-051` : adoption `bakery-plugin 0.0.51` + catalogue `0.0.159`
-  (`BKY-VARIANT-BAKE-DIAGRAMS`) ; le runner reste N3.
-* Rapport `.agents/sessions/046-adoption-catalog-0.0.158.adoc`.
+* `settings.gradle.kts` : `workspace-catalog 0.0.158 → 0.0.159`.
+* `build.gradle.kts` : force BOM `0.0.159`.
+* Bake réel : `runner bake bakeVariants -PsiteName=cheroliv.com --no-daemon`
+  → 21 variantes, 6m41s, zéro `OutOfMemoryError` ; `validateBakedVariants` +
+  `validateBakedDiagrams` OK (92 baseline, aucune nouvelle).
+* CI `Test` verte `47254861621` (re-run après propagation Central).
+* Rapport `.agents/sessions/047-adoption-0.0.159.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
 * Force Saxon `9.9.1-7` conservée.
-* cheroliv.com : Tester vert (`47236285960`), déploiement `47236286122` vert.
+* cheroliv.com : `bakeLocalSite` délègue au runner (`bake bakeVariants`) ;
+  workaround `Oven` retiré (S-097) ; `Tester cheroliv.com` en cours.
 
-== Mission S-047
+== Mission S-048
 
-1. Attendre `bakery-plugin 0.0.51` (bake variantes fidèle) puis adopter le
-   catalogue `0.0.159` ; vérifier un bake réel de variante avec diagramme.
-2. Aucun code runner attendu au-delà des pins.
+1. Aucun code runner attendu ; suivre les prochains catalogues/BOM (pins).
+2. Vérifier un bake réel après chaque adoption (`bake` + `bakeVariants`).

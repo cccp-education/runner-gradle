@@ -277,3 +277,5 @@ Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 [2026-12-01] Session 045 — adoption `workspace-catalog 0.0.146` (document 0.0.31). Pin central `0.0.144 → 0.0.146`, force BOM `0.0.146`. Preuve `buildEnvironment` (`bakery 0.0.43`, `document 0.0.30 -> 0.0.31`, `plantuml 0.0.16`, `workspace-bom 0.0.146`) ; CI `Test` verte `46729788700` (commit `25ca82d`). Test réel « un bloc » avec le garde actif : sortie arabe valide. Consommateur terminal, aucune publication. Rapport `.agents/sessions/045-adoption-catalog-0.0.146-document-0.0.31.adoc`.
 
 [2026-12-04] Session 046 — adoption `workspace-catalog/BOM 0.0.158` (document 0.0.36, bakery 0.0.50) ; CI `47166558395` verte ; cadrage `RUN-BKY-051`. Rapport `.agents/sessions/046-adoption-catalog-0.0.158.adoc`.
+
+[2026-12-04] Session 047 — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` ; CI `Test` verte `47254861621` (re-run après propagation) ; bake réel cheroliv 21 variantes, zéro OOM, `validateBakedVariants` + `validateBakedDiagrams` OK. Rapport `.agents/sessions/047-adoption-0.0.159.adoc`.

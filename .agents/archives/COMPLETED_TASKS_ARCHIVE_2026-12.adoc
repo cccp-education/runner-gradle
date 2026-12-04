@@ -1,5 +1,16 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 047 — 2026-12-04 — adoption catalogue/BOM 0.0.159 + bakery 0.0.51
+
+=== Fait
+* `workspace-catalog`/BOM `0.0.158 → 0.0.159` ; `bakery-plugin 0.0.51`.
+* CI `Test` verte `47254861621` (propagation Central confirmée).
+* Bake réel cheroliv : 21 variantes, zéro OOM, `validateBakedVariants` +
+  `validateBakedDiagrams` OK.
+
+=== Prochaine session
+* Suivre les prochains catalogues/BOM (pins) ; aucun code runner attendu.
+
 == Session 043 — 2026-12-01 — adoption bakery-plugin 0.0.42
 
 === Fait

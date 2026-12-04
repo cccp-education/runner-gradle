@@ -1,0 +1,33 @@
+= Session 047 — adoption catalogue/BOM 0.0.159 (bakery 0.0.51)
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: RUN-BKY-051 (TERMINÉ)
+
+== Contexte
+
+Session transverse pilotée depuis cheroliv.com (S-097). bakery `0.0.51`
+(`BKY-VARIANT-BAKE-DIAGRAMS`) est publié ; le catalogue/BOM `0.0.159` le
+déclare. Le runner reste N3 et n'a reçu que les pins.
+
+== Livré
+
+* `settings.gradle.kts` : `workspace-catalog 0.0.158 → 0.0.159`.
+* `build.gradle.kts` : force BOM `0.0.159`.
+* Aucun autre code runner.
+
+== Preuves
+
+* Propagation Central : `workspace-bom 0.0.159`, `workspace-catalog 0.0.159`,
+  `bakery-plugin 0.0.51` → repo1 200.
+* CI `Test` `47254861621` **VERTE** (re-run après propagation ; le 1er run
+  échouait sur `Could not find education.cccp:workspace-catalog:0.0.159`).
+* Bake réel : `runner bake bakeVariants -PsiteName=cheroliv.com --no-daemon`
+  → BUILD SUCCESSFUL 6m41s, **21 variantes**, zéro `OutOfMemoryError`;
+  `validateBakedVariants` (21 variantes / 104 pages) +
+  `validateBakedDiagrams` (92 dégradations baseline, aucune nouvelle) OK.
+
+== Suivant
+
+* Attendre la prochaine release bakery/catalogue ; le runner ne fait que
+  suivre les pins (mission par défaut : aucune).

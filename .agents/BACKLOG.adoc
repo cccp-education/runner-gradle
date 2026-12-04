@@ -4,13 +4,13 @@
 :toclevels: 3
 :icons: font
 
-_Dernière mise à jour : 2026-12-01 (S-045 — adoption `workspace-catalog 0.0.146` (document 0.0.31, garde source-fallback) ; `document-plugin 0.0.30 -> 0.0.31` ; CI `Test` verte `46729788700` ; test réel « un bloc » arabe valide.)_
+_Dernière mise à jour : 2026-12-04 (S-047 — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` : bake des variantes fidèle aux diagrammes (BKY-VARIANT-BAKE-DIAGRAMS), bake réel cheroliv.com 21 variantes ; CI `Test` verte `47254861621`.)_
 _Antérieure : 2026-12-01 (S-044 — adoption `bakery-plugin 0.0.43` via `workspace-catalog 0.0.144` (pin central `0.0.142 → 0.0.144`, force BOM `0.0.144`, shim dormant `0.0.43`) ; CI `Test` verte `46694587018` ; bakes réels `cccp.education`/`cheroliv.com`/`talaria.school`. Consommateur terminal, aucune publication.)_
 _Antérieure : 2026-12-01 (S-043 — adoption `bakery-plugin 0.0.42` via `workspace-catalog 0.0.142` ; CI rouge du pin `0.0.136` non résolu **débloquée**.)_
 _Dernière mise à jour : 2026-11-13 (S-039 — CNV-17 JitPack canal unique : catalogue `ws`/plateforme `0.0.136`, shims `conventions-plugin:0.0.17` + `bakery-plugin:0.0.38`. Consommateur terminal, aucune publication.)_
 _Antérieure : 2026-11-10 (S-038 — shim JitPack `education.cccp.bakery` → `bakery-plugin 0.0.38`, BKY-CI-MIRROR / `pushCiMirror`.)_
 
-== 🟡 EPIC RUN-BKY-051 — Adopter `bakery-plugin 0.0.51` (bake variantes fidèle) (CADRÉ 2026-12-04)
+== ✅ EPIC RUN-BKY-051 — Adopter `bakery-plugin 0.0.51` (bake variantes fidèle) (TERMINÉ S-047, 2026-12-04)
 
 *Constat (cheroliv.com S-096)* : le runner applique bakery `0.0.50` ; le bake
 des variantes (`bakeVariants`) et le `serve` de bakery utilisent encore le
@@ -29,12 +29,18 @@ directe du plugin bakery au build du site.
 | ✅ 2026-12-04
 
 | US-1
-| **Adoption** : bump `workspace-catalog`/BOM `0.0.159`, bakery `0.0.51` ; vérifier
-  `buildEnvironment` et un bake réel de variante avec diagramme (`<img>`, zéro
+| **Adoption** : `workspace-catalog`/BOM `0.0.159`, bakery `0.0.51` (pins
+  `settings.gradle.kts` + force BOM) ; bake réel cheroliv.com vérifié
+  (`bake bakeVariants` → 21 variantes, diagrammes `<img>`, zéro nouveau
   `@startuml`).
 | 2
-| 🟡 À FAIRE (dépend de bakery US-1→US-3)
+| ✅ S-047
 |===
+
+*Preuves* : CI `Test` verte `47254861621` (re-run après propagation Central des
+3 artefacts 200) ; bake réel `runner bake bakeVariants -PsiteName=cheroliv.com
+--no-daemon` → BUILD SUCCESSFUL 6m41s, `validateBakedVariants` +
+`validateBakedDiagrams` OK. Rapport `.agents/sessions/047-adoption-0.0.159.adoc`.
 
 == 🟡 EPIC RUN-I18N-ARTIFACT — Le rapport de convergence mesure l'artefact (CADRÉ S-077, revue i18n S-263)
 
