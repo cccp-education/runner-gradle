@@ -4,7 +4,8 @@
 _Regles absolues_ : voir `AGENT.adoc`
 _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 _DAG_ : N3 — Orchestration (Regle 4bis)
-_Derniere mise a jour_ : 2026-12-04 (Session **047** — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` (`BKY-VARIANT-BAKE-DIAGRAMS`) ; CI `Test` verte `47254861621` ; bake réel cheroliv 21 variantes, gates OK. Rapport `.agents/sessions/047-adoption-0.0.159.adoc`.)
+_Derniere mise a jour_ : 2026-12-04 (Session **048** — adoption `workspace-catalog/BOM 0.0.161` (`plantuml 0.0.20`, `document 0.0.37`) ; CI `Test` verte `47276533147`. Rapport `.agents/sessions/048-adoption-0.0.161.adoc`.)
+_Derniere mise a jour (anterieure)_ : 2026-12-04 (Session **047** — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` (`BKY-VARIANT-BAKE-DIAGRAMS`) ; CI `Test` verte `47254861621` ; bake réel cheroliv 21 variantes, gates OK. Rapport `.agents/sessions/047-adoption-0.0.159.adoc`.)
 
 _Derniere mise a jour (anterieure)_ : 2026-12-04 (Session **046** — adoption `workspace-catalog/BOM 0.0.158` (document `0.0.36`, bakery `0.0.50`) ; CI `Test` verte `47166558395` ; cadrage `RUN-BKY-051` pour bakery `0.0.51`. Rapport `.agents/sessions/046-adoption-catalog-0.0.158.adoc`.)
 _Derniere mise a jour_ : 2026-12-01 (Session 045 — **adoption `workspace-catalog 0.0.146`** (document **0.0.31**, garde source-fallback) ; `document-plugin 0.0.30 -> 0.0.31`, `bakery 0.0.43`, `plantuml 0.0.16` ; CI `Test` **verte** `46729788700` (commit `25ca82d`) ; test réel « un bloc » arabe valide. Rapport `.agents/sessions/045-adoption-catalog-0.0.146-document-0.0.31.adoc`.)

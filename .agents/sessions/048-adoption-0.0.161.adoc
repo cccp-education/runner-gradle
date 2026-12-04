@@ -1,0 +1,26 @@
+= Session 048 — adoption catalogue/BOM 0.0.161 (plantuml 0.0.20, document 0.0.37)
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: RUN-BKY-051 (suite)
+
+== Contexte
+
+Suite de S-047. La convergence C6 de cheroliv.com a corrigé deux causes racines
+cross-borough (plantuml `0.0.20`, document `0.0.37`). Le runner reste N3 et
+adopte le catalogue/BOM `0.0.161`.
+
+== Livré
+
+* `settings.gradle.kts` : `workspace-catalog 0.0.159 → 0.0.161`.
+* `build.gradle.kts` : force BOM `0.0.161` → résout `plantuml-plugin 0.0.20`
+  et `document-plugin 0.0.37` (bakery `0.0.51` inchangé).
+* Aucun autre code runner.
+
+== Preuves
+
+* `buildEnvironment` : `plantuml-plugin:0.0.19 -> 0.0.20`,
+  `document-plugin:0.0.36 -> 0.0.37`, `workspace-bom:0.0.159 -> 0.0.161`.
+* CI `Test` `47276533147` VERTE.
+* Bake réel cheroliv (vi/ar) : 0 erreur de traduction sur les fichiers repris ;
+  `reportConvergence` `ar` 0, `vi` 1 `PENDING`.

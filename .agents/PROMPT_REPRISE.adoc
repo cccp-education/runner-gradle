@@ -1,28 +1,25 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 048
+:session: 049
 :date: 2026-12-04
-:etat: ✅ S-047 — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` ; CI `Test` verte `47254861621`.
-:epic_actif: aucun (`RUN-BKY-051` TERMINÉ)
+:etat: ✅ S-048 — adoption `workspace-catalog/BOM 0.0.161` (plantuml 0.0.20, document 0.0.37) ; CI `Test` verte `47276533147`.
+:epic_actif: aucun
 :epic_suivant: à cadrer avec le pilote
 
-== Session 047 — adoption 0.0.159
+== Session 048 — adoption 0.0.161
 
-* `settings.gradle.kts` : `workspace-catalog 0.0.158 → 0.0.159`.
-* `build.gradle.kts` : force BOM `0.0.159`.
-* Bake réel : `runner bake bakeVariants -PsiteName=cheroliv.com --no-daemon`
-  → 21 variantes, 6m41s, zéro `OutOfMemoryError` ; `validateBakedVariants` +
-  `validateBakedDiagrams` OK (92 baseline, aucune nouvelle).
-* CI `Test` verte `47254861621` (re-run après propagation Central).
-* Rapport `.agents/sessions/047-adoption-0.0.159.adoc`.
+* `settings.gradle.kts` : catalogue `0.0.159 → 0.0.161`.
+* `build.gradle.kts` : force BOM `0.0.161` (plantuml `0.0.20`, document
+  `0.0.37` ; bakery `0.0.51` inchangé).
+* CI `Test` verte `47276533147`.
+* Rapport `.agents/sessions/048-adoption-0.0.161.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
 * Force Saxon `9.9.1-7` conservée.
-* cheroliv.com : `bakeLocalSite` délègue au runner (`bake bakeVariants`) ;
-  workaround `Oven` retiré (S-097) ; `Tester cheroliv.com` en cours.
+* cheroliv.com : C6 `vi`/`ar` convergé (S-098), deploy en cours.
 
-== Mission S-048
+== Mission S-049
 
-1. Aucun code runner attendu ; suivre les prochains catalogues/BOM (pins).
+1. Suivre les prochains catalogues/BOM (pins).
 2. Vérifier un bake réel après chaque adoption (`bake` + `bakeVariants`).

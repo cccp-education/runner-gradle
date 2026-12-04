@@ -279,3 +279,5 @@ Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 [2026-12-04] Session 046 — adoption `workspace-catalog/BOM 0.0.158` (document 0.0.36, bakery 0.0.50) ; CI `47166558395` verte ; cadrage `RUN-BKY-051`. Rapport `.agents/sessions/046-adoption-catalog-0.0.158.adoc`.
 
 [2026-12-04] Session 047 — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` ; CI `Test` verte `47254861621` (re-run après propagation) ; bake réel cheroliv 21 variantes, zéro OOM, `validateBakedVariants` + `validateBakedDiagrams` OK. Rapport `.agents/sessions/047-adoption-0.0.159.adoc`.
+
+[2026-12-04] Session 048 — adoption `workspace-catalog/BOM 0.0.161` (`plantuml 0.0.20`, `document 0.0.37`) ; CI `Test` verte `47276533147` ; convergence cheroliv `vi`/`ar`. Rapport `.agents/sessions/048-adoption-0.0.161.adoc`.
