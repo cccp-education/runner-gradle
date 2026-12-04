@@ -2,6 +2,12 @@
 
 _Note_ : Engine n'a ni src/main/kotlin/, ni src/test/, ni framework de test. La charge de la preuve est sur les plugins consommateur (N0→N2), pas sur l'orchestrateur (N3). Règle AGENT.adoc §4.
 
+== Session 051 (2026-12-04) — adoption catalogue/BOM 0.0.165
+
+Aucun test (N3 sans source ni suite). Preuve : `buildEnvironment` résout
+`document-plugin:0.0.38` + `plantuml-plugin:0.0.22` via `workspace-bom:0.0.165` ;
+`bakeLocalSite` cheroliv VERT (21 variantes, 92 baseline).
+
 == Session 044 (2026-12-01) — adoption bakery 0.0.43 / catalogue 0.0.144
 
 Aucun test (N3 sans source ni suite). Preuves : `buildEnvironment` résout

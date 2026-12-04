@@ -1,5 +1,21 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 051 — 2026-12-04 — adoption catalogue/BOM 0.0.165
+
+=== Fait
+* `document-plugin 0.0.38`, `plantuml-plugin 0.0.22` via force BOM `0.0.165`.
+* `buildEnvironment` : document `0.0.36 -> 0.0.38`.
+
+== Session 050 — 2026-12-04 — adoption catalogue/BOM 0.0.164
+
+=== Fait
+* `plantuml-plugin 0.0.22` via force BOM `0.0.164`.
+
+== Session 049 — 2026-12-04 — adoption catalogue/BOM 0.0.163
+
+=== Fait
+* `plantuml-plugin 0.0.21` via force BOM `0.0.163`.
+
 == Session 048 — 2026-12-04 — adoption catalogue/BOM 0.0.161
 
 === Fait
