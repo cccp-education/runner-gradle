@@ -285,3 +285,5 @@ Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 [2026-12-04] Session 049 — adoption `workspace-catalog/BOM 0.0.163` (`plantuml 0.0.21`, `document 0.0.37`) ; `bakeLocalSite` cheroliv vert (21 variantes, 104 pages, 92 baseline, aucune nouvelle). Rapport `.agents/sessions/049-adoption-0.0.163.adoc`.
 
 [2026-12-04] Session 050 — adoption `workspace-catalog/BOM 0.0.164` (`plantuml 0.0.22`, `document 0.0.37`) ; cheroliv `zh` re-run (0123 résolu, 0104 PENDING), suites VERT, bake VERT. Rapport `.agents/sessions/050-adoption-0.0.164.adoc`.
+
+[2026-12-04] Session 051 — adoption `workspace-catalog/BOM 0.0.165` (`document 0.0.38`, `plantuml 0.0.22`) ; cheroliv bake VERT. Rapport `.agents/sessions/051-adoption-0.0.165.adoc`.

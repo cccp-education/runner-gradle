@@ -1,32 +1,29 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 051
+:session: 052
 :date: 2026-12-04
-:etat: ✅ S-050 — adoption `workspace-catalog/BOM 0.0.164` (plantuml 0.0.22, document 0.0.37).
+:etat: ✅ S-051 — adoption `workspace-catalog/BOM 0.0.165` (document 0.0.38, plantuml 0.0.22).
 :epic_actif: aucun
 :epic_suivant: à cadrer avec le pilote
 
-== Session 050 — adoption 0.0.164
+== Session 051 — adoption 0.0.165
 
-* `settings.gradle.kts` : catalogue `0.0.163 → 0.0.164`.
-* `build.gradle.kts` : force BOM `0.0.164` (plantuml `0.0.22`, document `0.0.37`
-  ; bakery `0.0.51` inchangé).
-* Preuve `buildEnvironment` : plantuml `0.0.21 -> 0.0.22`.
-* cheroliv.com : `zh` re-run (0123 résolu, 0104 PENDING), suites VERT, bake VERT.
-* Commit `4921a63` ; rapport `.agents/sessions/050-adoption-0.0.164.adoc`.
+* `settings.gradle.kts` : catalogue `0.0.164 → 0.0.165`.
+* `build.gradle.kts` : force BOM `0.0.165` (document `0.0.38`, plantuml
+  `0.0.22`, bakery `0.0.51` inchangé).
+* Preuve `buildEnvironment` : document `0.0.36 -> 0.0.38`.
+* cheroliv : `0104` reste PENDING (fournisseur), `0123` résolu.
+* Commit `26361a3` ; rapport `.agents/sessions/051-adoption-0.0.165.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
 * Force Saxon `9.9.1-7` conservée.
-* cheroliv.com : reste campagne résidu (465 articles) + 399 divergents.
 
-== Mission S-051
+== Mission S-052
 
 1. Suivre les prochains catalogues/BOM (pins).
-2. Vérifier un bake réel après chaque adoption (`bake` + `bakeVariants`).
+2. Vérifier un bake réel après chaque adoption.
 
 == ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
 
-Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
-« Local = Build, Tests = CI » est **temporairement suspendue pour le runner** :
-tests locaux autorisés, à consigner et re-vérifier en CI dès le rétablissement.
+Les tests locaux sont autorisés ; consigner et re-vérifier en CI ensuite.

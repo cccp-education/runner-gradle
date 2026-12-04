@@ -1,0 +1,17 @@
+= Session 051 — adoption catalogue/BOM 0.0.165
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: C6 / document 0.0.38
+
+== Livré
+
+* `settings.gradle.kts` : catalogue `0.0.164 → 0.0.165`.
+* `build.gradle.kts` : force BOM `0.0.165` (document **`0.0.38`**, plantuml
+  `0.0.22`, bakery `0.0.51` inchangé).
+* Preuve `buildEnvironment` : `document-plugin:0.0.36 -> 0.0.38`.
+* Commit `26361a3`.
+
+== Suivant
+
+* Suivre le prochain catalogue/BOM ; vérifier un bake réel après adoption.
