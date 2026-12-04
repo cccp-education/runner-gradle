@@ -23,3 +23,12 @@
 
 1. Suivre les prochains catalogues/BOM (pins).
 2. Vérifier un bake réel après chaque adoption (`bake` + `bakeVariants`).
+
+== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
+
+Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
+« Local = Build, Tests = CI » est **temporairement suspendue pour le runner** :
+les tests et un bake réel peuvent être exécutés en local
+(`./gradlew test`, `./gradlew bake bakeVariants -PsiteName=cheroliv.com`).
+Consigner les résultats locaux dans le rapport de session et re-passer la CI dès
+que le quota est rétabli.
