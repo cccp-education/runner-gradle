@@ -40,3 +40,10 @@
 * `document-plugin 0.0.30 -> 0.0.31` (garde source-fallback active).
 * CI `Test` verte `46729788700` (commit `25ca82d`).
 * Test réel « un bloc » arabe valide ; lot cheroliv `ar` partiel.
+
+== Session 046 — 2026-12-04 — adoption catalogue/BOM 0.0.158
+
+* `workspace-catalog/BOM 0.0.158` (document `0.0.36`, bakery `0.0.50`) ; CI
+  `Test` `47166558395` verte.
+* Cadrage `RUN-BKY-051` (adoption bakery `0.0.51` + catalogue `0.0.159`).
+* Rapport `.agents/sessions/046-adoption-catalog-0.0.158.adoc`.

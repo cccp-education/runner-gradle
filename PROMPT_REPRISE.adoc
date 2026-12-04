@@ -2,10 +2,10 @@
 
 *Fichier canonique* : `.agents/PROMPT_REPRISE.adoc`.
 
-Dernière session : **045** (2026-12-01) — adoption **`workspace-catalog 0.0.146`**
-(document **0.0.31**, garde source-fallback) ; `document-plugin 0.0.30 -> 0.0.31`,
-`bakery 0.0.43`, `plantuml 0.0.16` ; CI `Test` verte `46729788700` (commit
-`25ca82d`) ; test réel « un bloc » arabe valide. Rapport
-`.agents/sessions/045-adoption-catalog-0.0.146-document-0.0.31.adoc`.
+Dernière session : **046** (2026-12-04) — adoption **`workspace-catalog/BOM
+0.0.158`** (document **0.0.36**, bakery **0.0.50**) ; CI `Test` verte
+`47166558395` (commit `610756a`). Rapport
+`.agents/sessions/046-adoption-catalog-0.0.158.adoc`.
 
-Prochaine étape : reprise cheroliv `ar` fichier par fichier (46 blocs PENDING).
+Prochaine étape : adopter `bakery-plugin 0.0.51` + catalogue `0.0.159`
+(`RUN-BKY-051`) ; le runner reste N3.

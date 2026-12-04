@@ -10,6 +10,32 @@ _Antérieure : 2026-12-01 (S-043 — adoption `bakery-plugin 0.0.42` via `worksp
 _Dernière mise à jour : 2026-11-13 (S-039 — CNV-17 JitPack canal unique : catalogue `ws`/plateforme `0.0.136`, shims `conventions-plugin:0.0.17` + `bakery-plugin:0.0.38`. Consommateur terminal, aucune publication.)_
 _Antérieure : 2026-11-10 (S-038 — shim JitPack `education.cccp.bakery` → `bakery-plugin 0.0.38`, BKY-CI-MIRROR / `pushCiMirror`.)_
 
+== 🟡 EPIC RUN-BKY-051 — Adopter `bakery-plugin 0.0.51` (bake variantes fidèle) (CADRÉ 2026-12-04)
+
+*Constat (cheroliv.com S-096)* : le runner applique bakery `0.0.50` ; le bake
+des variantes (`bakeVariants`) et le `serve` de bakery utilisent encore le
+launcher JBake sans `asciidoctor-diagram`, d'où le workaround `Oven` côté site.
+
+*Décision* : le runner reste **N3** (orchestration unique) ; aucune application
+directe du plugin bakery au build du site.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+
+| US-0
+| **Cadrage** : constat, décision N3, DAG `bakery 0.0.51 → catalogue 0.0.159 → runner`.
+| 1
+| ✅ 2026-12-04
+
+| US-1
+| **Adoption** : bump `workspace-catalog`/BOM `0.0.159`, bakery `0.0.51` ; vérifier
+  `buildEnvironment` et un bake réel de variante avec diagramme (`<img>`, zéro
+  `@startuml`).
+| 2
+| 🟡 À FAIRE (dépend de bakery US-1→US-3)
+|===
+
 == 🟡 EPIC RUN-I18N-ARTIFACT — Le rapport de convergence mesure l'artefact (CADRÉ S-077, revue i18n S-263)
 
 *Source* : revue externe `foundry/public/bakery-gradle/bakery-plugin/.agents/i18n_review.adoc`

@@ -1,0 +1,33 @@
+= Session 046 — adoption catalogue/BOM 0.0.158 (document 0.0.36, bakery 0.0.50)
+
+:date: 2026-12-04
+:statut: CLOTUREE
+
+== Contexte
+
+Session transverse pilotée depuis cheroliv.com (S-096). Le runner N3 applique
+bakery via le catalogue publié ; il fallait adopter la release `0.0.158`.
+
+== Livré
+
+* `settings.gradle.kts` : `workspace-catalog 0.0.157 → 0.0.158`.
+* `build.gradle.kts` : `force("education.cccp:workspace-bom:0.0.158")`.
+* CI `Test` `47166558395` **VERTE** (pin 0.0.158, bakery 0.0.50).
+
+== Cadrage associé
+
+* `RUN-BKY-051` ajouté au backlog : adopter `bakery-plugin 0.0.51` + catalogue
+  `0.0.159` quand `BKY-VARIANT-BAKE-DIAGRAMS` sera livré (`bakeVariants`/`serve`
+  fidèles aux diagrammes).
+* Décision : le runner reste **N3** (orchestration unique) ; pas d'application
+  directe du plugin bakery au build de cheroliv.com.
+
+== Preuves
+
+* CI runner `47166558395` : success.
+* Working tree propre ; commit `610756a`.
+
+== Suite
+
+* Attendre `bakery 0.0.51` ; adopter le catalogue `0.0.159` et vérifier un bake
+  réel de variante avec diagramme.

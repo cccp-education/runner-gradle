@@ -1,21 +1,26 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 046
-:date: 2026-12-01
-:etat: S-045 (2026-12-01) — **adoption `workspace-catalog 0.0.146`** (document **0.0.31**, garde source-fallback) ; CI `Test` verte `46729788700`.
-:epic_actif: aucun
+:session: 047
+:date: 2026-12-04
+:etat: ✅ S-046 — adoption `workspace-catalog/BOM 0.0.158` (document `0.0.36`, bakery `0.0.50`) ; CI `Test` verte `47166558395`.
+:epic_actif: RUN-BKY-051 (adoption bakery 0.0.51, dépend de bakery)
 
-== Session 045 — adoption catalogue 0.0.146 (document 0.0.31)
+== Session 046 — adoption catalogue 0.0.158
 
-* `settings.gradle.kts` : pin central `0.0.144 → 0.0.146`.
-* `build.gradle.kts` : force BOM `education.cccp:workspace-bom:0.0.146`.
-* Preuve : `buildEnvironment` → `bakery 0.0.43`, `document 0.0.31`,
-  `plantuml 0.0.16`, `workspace-bom 0.0.146` ; CI `Test` **verte** `46729788700`
-  (commit `25ca82d`).
-* Test réel « un bloc » avec le garde actif : sortie arabe valide.
-* Rapport `.agents/sessions/045-adoption-catalog-0.0.146-document-0.0.31.adoc`.
+* `settings.gradle.kts` : `workspace-catalog 0.0.157 → 0.0.158`.
+* `build.gradle.kts` : force BOM `0.0.158`.
+* CI `Test` `47166558395` **VERTE** (commit `610756a`).
+* Cadrage `RUN-BKY-051` : adoption `bakery-plugin 0.0.51` + catalogue `0.0.159`
+  (`BKY-VARIANT-BAKE-DIAGRAMS`) ; le runner reste N3.
+* Rapport `.agents/sessions/046-adoption-catalog-0.0.158.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
 * Force Saxon `9.9.1-7` conservée.
-* Cheroliv : lot `ar` en cours (8 articles validés, 46 blocs `PENDING`).
+* cheroliv.com : Tester vert (`47236285960`), déploiement `47236286122` vert.
+
+== Mission S-047
+
+1. Attendre `bakery-plugin 0.0.51` (bake variantes fidèle) puis adopter le
+   catalogue `0.0.159` ; vérifier un bake réel de variante avec diagramme.
+2. Aucun code runner attendu au-delà des pins.
