@@ -1,25 +1,27 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 049
+:session: 050
 :date: 2026-12-04
-:etat: ✅ S-048 — adoption `workspace-catalog/BOM 0.0.161` (plantuml 0.0.20, document 0.0.37) ; CI `Test` verte `47276533147`.
+:etat: ✅ S-049 — adoption `workspace-catalog/BOM 0.0.163` (plantuml 0.0.21, document 0.0.37).
 :epic_actif: aucun
 :epic_suivant: à cadrer avec le pilote
 
-== Session 048 — adoption 0.0.161
+== Session 049 — adoption 0.0.163
 
-* `settings.gradle.kts` : catalogue `0.0.159 → 0.0.161`.
-* `build.gradle.kts` : force BOM `0.0.161` (plantuml `0.0.20`, document
+* `settings.gradle.kts` : catalogue `0.0.161 → 0.0.163`.
+* `build.gradle.kts` : force BOM `0.0.163` (plantuml `0.0.21`, document
   `0.0.37` ; bakery `0.0.51` inchangé).
-* CI `Test` verte `47276533147`.
-* Rapport `.agents/sessions/048-adoption-0.0.161.adoc`.
+* Preuve `buildEnvironment` : plantuml `0.0.20 -> 0.0.21`.
+* cheroliv.com : `bakeLocalSite` vert (21 variantes, 104 pages, 92 baseline,
+  aucune nouvelle).
+* Commit `0a9d3e9` ; rapport `.agents/sessions/049-adoption-0.0.163.adoc`.
 
 == État
 
 * Consommateur terminal N3, aucune publication.
 * Force Saxon `9.9.1-7` conservée.
-* cheroliv.com : C6 `vi`/`ar` convergé (S-098), deploy en cours.
+* cheroliv.com : 21/21 langues convergées (S-100) ; reste campagnes de contenu.
 
-== Mission S-049
+== Mission S-050
 
 1. Suivre les prochains catalogues/BOM (pins).
 2. Vérifier un bake réel après chaque adoption (`bake` + `bakeVariants`).
@@ -28,7 +30,4 @@
 
 Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
 « Local = Build, Tests = CI » est **temporairement suspendue pour le runner** :
-les tests et un bake réel peuvent être exécutés en local
-(`./gradlew test`, `./gradlew bake bakeVariants -PsiteName=cheroliv.com`).
-Consigner les résultats locaux dans le rapport de session et re-passer la CI dès
-que le quota est rétabli.
+tests locaux autorisés, à consigner et re-vérifier en CI dès le rétablissement.
