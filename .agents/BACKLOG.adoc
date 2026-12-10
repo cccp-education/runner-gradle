@@ -4,6 +4,7 @@
 :toclevels: 3
 :icons: font
 
+_Dernière mise à jour : 2026-12-10 (S-053 — adoption `workspace-catalog/BOM 0.0.171` : `document-plugin 0.0.42`, `bakery-plugin 0.0.53` + câblage gemma4 opt-in. `./gradlew tasks` VERT, CI `Test` sur push. **Hors traduction : rien d'autre** — consommateur terminal, aucun EPIC ouvert hors RUN-I18N-ARTIFACT ci-dessous ; seule veille = suivre les prochains catalogues.)_
 _Dernière mise à jour : 2026-12-10 (S-105 — adoption **`workspace-catalog/BOM 0.0.166 → 0.0.170`** : bakery `0.0.52` (round-trip `site.yml`) → `0.0.53` (garde refus), document `0.0.39` (parser `[source]` indenté) → `0.0.40/0.0.41` (politique refus). Le runner résout `document-plugin:0.0.38 -> 0.0.41` et `bakery-plugin:0.0.53` ; bakes réels cheroliv.com 21 variantes, `validateSearchIndex` OK, déploiements `e709e8d4`→`f4006bc3`. CI `Test` GitHub Actions sur push (pas de tests locaux, `foundry/public`).)_
 _Dernière mise à jour : 2026-12-04 (S-047 — adoption `workspace-catalog/BOM 0.0.159` + `bakery-plugin 0.0.51` : bake des variantes fidèle aux diagrammes (BKY-VARIANT-BAKE-DIAGRAMS), bake réel cheroliv.com 21 variantes ; CI `Test` verte `47254861621`.)_
 _Antérieure : 2026-12-01 (S-044 — adoption `bakery-plugin 0.0.43` via `workspace-catalog 0.0.144` (pin central `0.0.142 → 0.0.144`, force BOM `0.0.144`, shim dormant `0.0.43`) ; CI `Test` verte `46694587018` ; bakes réels `cccp.education`/`cheroliv.com`/`talaria.school`. Consommateur terminal, aucune publication.)_
