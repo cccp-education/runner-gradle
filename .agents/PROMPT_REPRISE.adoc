@@ -1,29 +1,27 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 052
-:date: 2026-12-04
-:etat: ✅ S-051 — adoption `workspace-catalog/BOM 0.0.165` (document 0.0.38, plantuml 0.0.22).
+:session: 053
+:date: 2026-12-10
+:etat: ✅ S-052 — adoption `workspace-catalog/BOM 0.0.166 → 0.0.170` (bakery 0.0.52/0.0.53, document 0.0.39/0.0.40/0.0.41).
 :epic_actif: aucun
-:epic_suivant: à cadrer avec le pilote
+:epic_suivant: à cadrer avec le pilote (RUN-I18N-ARTIFACT différé)
 
-== Session 051 — adoption 0.0.165
+== Session 052 — adoption 0.0.166 → 0.0.170
 
-* `settings.gradle.kts` : catalogue `0.0.164 → 0.0.165`.
-* `build.gradle.kts` : force BOM `0.0.165` (document `0.0.38`, plantuml
-  `0.0.22`, bakery `0.0.51` inchangé).
-* Preuve `buildEnvironment` : document `0.0.36 -> 0.0.38`.
-* cheroliv : `0104` reste PENDING (fournisseur), `0123` résolu.
-* Commit `26361a3` ; rapport `.agents/sessions/051-adoption-0.0.165.adoc`.
+* `settings.gradle.kts` : `ws` catalogue `0.0.165 → 0.0.170`.
+* `build.gradle.kts` : force BOM `0.0.170`.
+* `buildEnvironment` : `bakery-plugin:0.0.53`, `document-plugin:0.0.38 -> 0.0.41`.
+* Bakes réels cheroliv.com : 21 variantes, Pagefind 22 langues,
+  `validateBakedVariants`/`validateBakedDiagrams` OK ; déploiements
+  `e709e8d4` → `f4006bc3` (live 200).
+* Commits `51f6313`, `c578a37`, `da3d373`, `d76fa5a`, `06be21a` ; backlog
+  `ee730f8`.
 
-== État
+== Prochaine session
 
-* Consommateur terminal N3, aucune publication.
-* Force Saxon `9.9.1-7` conservée.
+* Suivre le prochain catalogue/BOM ; `RUN-I18N-ARTIFACT` (traduction) différé.
+* Aucune publication (N3 consommateur terminal).
 
-== Mission S-052
+== Règles
 
-1. Suivre les prochains catalogues/BOM (pins).
-2. Vérifier un bake réel après chaque adoption.
-
-== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
-
-Les tests locaux sont autorisés ; consigner et re-vérifier en CI ensuite.
+* `foundry/public` : `Test` GitHub Actions sur push ; pas de tests locaux.
+* Zéro Python ; aucun secret.

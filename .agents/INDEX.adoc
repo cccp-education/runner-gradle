@@ -4,7 +4,9 @@
 _Regles absolues_ : voir `AGENT.adoc`
 _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 _DAG_ : N3 — Orchestration (Regle 4bis)
-_Derniere mise a jour_ : 2026-12-04 (Session **051** — adoption `workspace-catalog/BOM 0.0.165` (`document 0.0.38`, `plantuml 0.0.22`) ; cheroliv bake. Rapport `.agents/sessions/051-adoption-0.0.165.adoc`.)
+_Derniere mise a jour_ : 2026-12-10 (Session **052** — adoption `workspace-catalog/BOM 0.0.166 → 0.0.170` (bakery `0.0.52/0.0.53`, document `0.0.39/0.0.40/0.0.41`) ; `buildEnvironment` résout `document-plugin:0.0.38 -> 0.0.41` ; déploiements `e709e8d4` → `f4006bc3`. Rapport `.agents/sessions/052-adoption-0.0.166-0.0.170.adoc`.)_
+
+_Derniere mise a jour (anterieure)_ : 2026-12-04 (Session **051** — adoption `workspace-catalog/BOM 0.0.165` (`document 0.0.38`, `plantuml 0.0.22`) ; cheroliv bake. Rapport `.agents/sessions/051-adoption-0.0.165.adoc`.)
 
 _Derniere mise a jour (anterieure) : 2026-12-04 (Session **050** — adoption `workspace-catalog/BOM 0.0.164` (`plantuml 0.0.22`, `document 0.0.37`) ; cheroliv `zh` re-run + bake. Rapport `.agents/sessions/050-adoption-0.0.164.adoc`.)
 

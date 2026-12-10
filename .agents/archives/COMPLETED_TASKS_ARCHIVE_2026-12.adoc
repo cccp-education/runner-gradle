@@ -1,5 +1,18 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 052 — 2026-12-10 — Adoption catalogue/BOM 0.0.166 → 0.0.170
+
+=== Fait
+* `ws` catalogue + force BOM `0.0.165 → 0.0.170`.
+* `buildEnvironment` : `bakery-plugin:0.0.53`, `document-plugin:0.0.38 -> 0.0.41`.
+* Bakes cheroliv.com : 21 variantes, Pagefind 22 langues ; déploiements
+  `e709e8d4` → `f4006bc3`, live 200.
+* Backlog S-105 (`ee730f8`). Rapport
+  `.agents/sessions/052-adoption-0.0.166-0.0.170.adoc`.
+
+=== Prochaine session
+* Prochain catalogue ; `RUN-I18N-ARTIFACT` (traduction) différé.
+
 == Session 051 — 2026-12-04 — adoption catalogue/BOM 0.0.165
 
 === Fait

@@ -1,11 +1,18 @@
-= PROMPT_REPRISE — runner-gradle (pointeur)
+= PROMPT_REPRISE — runner-gradle (résumé)
+:session: 053
+:date: 2026-12-10
+:etat: ✅ S-052 — adoption catalogue/BOM 0.0.166 → 0.0.170 (bakery 0.0.52/0.0.53, document 0.0.39/0.0.40/0.0.41).
 
-*Fichier canonique* : `.agents/PROMPT_REPRISE.adoc`.
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 053).
 
-Dernière session : **046** (2026-12-04) — adoption **`workspace-catalog/BOM
-0.0.158`** (document **0.0.36**, bakery **0.0.50**) ; CI `Test` verte
-`47166558395` (commit `610756a`). Rapport
-`.agents/sessions/046-adoption-catalog-0.0.158.adoc`.
+Résumé : `ws` catalogue + force BOM à `0.0.170` ; résolutions vérifiées
+`bakery-plugin:0.0.53`, `document-plugin:0.0.38 -> 0.0.41` ; bakes cheroliv.com
+21 variantes, déploiements `e709e8d4` → `f4006bc3`. Aucune publication (N3).
 
-Prochaine étape : adopter `bakery-plugin 0.0.51` + catalogue `0.0.159`
-(`RUN-BKY-051`) ; le runner reste N3.
+== Backlog
+
+* Prochain catalogue/BOM ; `RUN-I18N-ARTIFACT` (traduction) différé.
+
+== Rappels
+
+* `foundry/public` : `Test` GitHub Actions, pas de tests locaux.

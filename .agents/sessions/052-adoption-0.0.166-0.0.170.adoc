@@ -1,0 +1,33 @@
+= Session 052 — Adoption catalogue/BOM 0.0.166 → 0.0.170
+
+:date: 2026-12-10
+:statut: CLOTUREE
+:portee: runner (N3) — orchestration, consommateur terminal
+
+== Contexte
+
+Reprise cheroliv.com S-105. Le runner est le consommateur N3 unique : il a suivi
+les releases `bakery` (`0.0.52`/`0.0.53`) et `document` (`0.0.39`/`0.0.40`/
+`0.0.41`) via le catalogue/BOM MEMPHIS.
+
+== Livré
+
+* `settings.gradle.kts` : `ws` catalogue `0.0.165 → 0.0.170`.
+* `build.gradle.kts` : `force("workspace-bom:…")` `0.0.165 → 0.0.170`.
+* Résolutions vérifiées (`buildEnvironment`) : `bakery-plugin:0.0.53`,
+  `document-plugin:0.0.38 -> 0.0.41`.
+* Bakes réels cheroliv.com : `bake` + `bakeVariants` (21 variantes), `pagefind`
+  (22 langues), `validateSearchIndex` ; `validateBakedVariants` +
+  `validateBakedDiagrams` OK.
+* Déploiements site : `e709e8d4` → **`f4006bc3`**, live 200.
+* Commits : `51f6313`, `c578a37`, `da3d373`, `d76fa5a`, `06be21a` ;
+  backlog S-105 `ee730f8`.
+
+== Workflow
+
+`foundry/public` : `Test` GitHub Actions sur push ; aucun test local. Aucune
+publication (le runner n'est pas un artefact publié).
+
+== Reste
+
+Suivre le prochain catalogue ; `RUN-I18N-ARTIFACT` (traduction) différé.

@@ -3,6 +3,11 @@
 
 |===
 | Session | Date | Type | EPIC(s) | Score
+| 052
+| 2026-12-10
+| build/adoption
+| **S-052 — adoption catalogue/BOM `0.0.166` → `0.0.170`** : bakery `0.0.52`/`0.0.53`, document `0.0.39`/`0.0.40`/`0.0.41` ; `buildEnvironment` résout `document-plugin:0.0.38 -> 0.0.41` ; bakes cheroliv 21 variantes, déploiements `e709e8d4` → `f4006bc3`. Rapport `.agents/sessions/052-adoption-0.0.166-0.0.170.adoc`.
+| 9/10
 | 042
 | 2026-11-15
 | build/ci
