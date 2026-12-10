@@ -1,9 +1,17 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 053
+:session: 054
 :date: 2026-12-10
-:etat: ✅ S-052 — adoption `workspace-catalog/BOM 0.0.166 → 0.0.170` (bakery 0.0.52/0.0.53, document 0.0.39/0.0.40/0.0.41).
+:etat: ✅ S-053 — adoption `workspace-catalog/BOM 0.0.170 → 0.0.171` (document 0.0.42, bakery 0.0.53 + câblage gemma4 opt-in).
 :epic_actif: aucun
 :epic_suivant: à cadrer avec le pilote (RUN-I18N-ARTIFACT différé)
+
+== Session 053 — adoption 0.0.170 → 0.0.171
+
+* `settings.gradle.kts` : `ws` catalogue `0.0.170 → 0.0.171`.
+* `build.gradle.kts` : force BOM `0.0.171`.
+* Contenu : `document-plugin 0.0.42` (DOC-TRANSLATION-PIPELINE US-2/US-3 +
+  hook parse-repair) ; `bakery-plugin 0.0.53` avec adapter `gemma4` opt-in.
+* `./gradlew tasks` VERT (résolution catalogue/BOM). CI `Test` (push).
 
 == Session 052 — adoption 0.0.166 → 0.0.170
 
