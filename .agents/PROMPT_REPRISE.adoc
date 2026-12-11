@@ -1,9 +1,16 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 054
-:date: 2026-12-10
-:etat: ✅ S-053 — adoption `workspace-catalog/BOM 0.0.170 → 0.0.171` (document 0.0.42, bakery 0.0.53 + câblage gemma4 opt-in).
+:session: 055
+:date: 2026-12-11
+:etat: ✅ S-055 — adoption catalogue/BOM 0.0.173 (document 0.0.43 garde non-latine, bakery 0.0.53).
 :epic_actif: aucun
-:epic_suivant: à cadrer avec le pilote (RUN-I18N-ARTIFACT différé)
+:epic_suivant: suivre le prochain catalogue ; RUN-I18N-ARTIFACT (traduction) à reprendre en session dédiée.
+
+== Session 055 — adoption 0.0.171 → 0.0.173
+
+* `settings.gradle.kts` : `ws` catalogue `0.0.171 → 0.0.173`.
+* `build.gradle.kts` : force BOM `0.0.173`.
+* Contenu : `document-plugin 0.0.43` (garde `DOC-SOURCE-FALLBACK` non-latine),
+  `bakery-plugin 0.0.53`. `./gradlew tasks` VERT ; CI `Test` (push).
 
 == Session 053 — adoption 0.0.170 → 0.0.171
 
