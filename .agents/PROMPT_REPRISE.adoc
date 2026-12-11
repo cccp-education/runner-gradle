@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — runner-gradle
 :session: 056
 :date: 2026-12-11
-:etat: ✅ S-055 — adoption catalogue/BOM 0.0.174 + `-PiaParseRepairEnabled` (document 0.0.44, bakery 0.0.54).
+:etat: Kotlin 2.5.0 aligné. ✅ S-055 — adoption catalogue/BOM 0.0.174 + `-PiaParseRepairEnabled` (document 0.0.44, bakery 0.0.54).
 :epic_actif: aucun
 :epic_suivant: suivre le prochain catalogue ; convergence cheroliv.com (S-107).
 
@@ -44,3 +44,8 @@
 
 * `foundry/public` : `Test` GitHub Actions sur push ; pas de tests locaux.
 * Zéro Python ; aucun secret.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
