@@ -3,6 +3,11 @@
 
 |===
 | Session | Date | Type | EPIC(s) | Score
+| 055
+| 2026-12-11
+| build/adoption
+| **S-055 — adoption catalogue/BOM `0.0.174` + `-PiaParseRepairEnabled`** : `document-plugin 0.0.44` (US-6 commentaires de code), `bakery-plugin 0.0.54` (parse-repair opt-in) ; propriété forwardée vers `bakery { ia { parseRepairEnabled } }` ; CI `Test` `48779233693` re-run VERTE. Rapport `.agents/sessions/055-adoption-0.0.174-parse-repair.adoc`.
+| 9/10
 | 052
 | 2026-12-10
 | build/adoption

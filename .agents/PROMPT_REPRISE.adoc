@@ -1,16 +1,20 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 055
+:session: 056
 :date: 2026-12-11
-:etat: ✅ S-055 — adoption catalogue/BOM 0.0.173 (document 0.0.43 garde non-latine, bakery 0.0.53).
+:etat: ✅ S-055 — adoption catalogue/BOM 0.0.174 + `-PiaParseRepairEnabled` (document 0.0.44, bakery 0.0.54).
 :epic_actif: aucun
-:epic_suivant: suivre le prochain catalogue ; RUN-I18N-ARTIFACT (traduction) à reprendre en session dédiée.
+:epic_suivant: suivre le prochain catalogue ; convergence cheroliv.com (S-107).
 
-== Session 055 — adoption 0.0.171 → 0.0.173
+== Session 055 — adoption 0.0.173 → 0.0.174
 
-* `settings.gradle.kts` : `ws` catalogue `0.0.171 → 0.0.173`.
-* `build.gradle.kts` : force BOM `0.0.173`.
-* Contenu : `document-plugin 0.0.43` (garde `DOC-SOURCE-FALLBACK` non-latine),
-  `bakery-plugin 0.0.53`. `./gradlew tasks` VERT ; CI `Test` (push).
+* `settings.gradle.kts` : `ws` catalogue `0.0.173 → 0.0.174`.
+* `build.gradle.kts` : force BOM `0.0.174`.
+* Nouvelle propriété `-PiaParseRepairEnabled=true` → `bakery { ia {
+  parseRepairEnabled = true } }` (opt-in, défaut zéro appel LLM).
+* Contenu : `document-plugin 0.0.44` (US-6 commentaires de code),
+  `bakery-plugin 0.0.54` (adapter `gemma4` parse-repair).
+* CI `Test` `48779233693` re-run VERTE (échec initial : marqueur bakery pas
+  encore propagé).
 
 == Session 053 — adoption 0.0.170 → 0.0.171
 

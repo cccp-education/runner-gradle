@@ -1,0 +1,20 @@
+= Session 055 — Adoption catalogue/BOM 0.0.174 + parse-repair opt-in
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+
+== Livré
+
+* `settings.gradle.kts` : `ws` catalogue `0.0.173 → 0.0.174`.
+* `build.gradle.kts` : force BOM `0.0.174`.
+* Nouvelle propriété `-PiaParseRepairEnabled=true` → `bakery { ia {
+  parseRepairEnabled = true } }` (opt-in ; défaut = zéro appel LLM).
+* Contenu : `document-plugin 0.0.44` (US-6 commentaires de code),
+  `bakery-plugin 0.0.54` (adapter `gemma4` parse-repair).
+* `./gradlew help -PsiteName=cheroliv.com -PiaParseRepairEnabled=true` VERT ;
+  `buildEnvironment` : bakery 0.0.54 + document 0.0.44 résolus.
+
+== Preuves
+
+* CI `Test` `48779233693` re-run VERTE (le premier run a échoué avant la
+  propagation du marqueur bakery 0.0.54 sur le Plugin Portal/Central).
