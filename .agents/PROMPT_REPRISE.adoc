@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 056
+:session: 57
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ S-055 — adoption catalogue/BOM 0.0.174 + `-PiaParseRepairEnabled` (document 0.0.44, bakery 0.0.54).
 :epic_actif: aucun
