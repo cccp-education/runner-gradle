@@ -1,0 +1,63 @@
+= Session 058 (suite) — GBL-002-4 : funnel mocké (sans credentials TikTok)
+
+:date: 2026-12-11
+:borough: New Jersey
+:epic: GBL-002 (distribution) — GBL-002-4
+:statut: ✅ mock — upload réel = pilote
+
+== Mission
+
+Le pilote n'a pas encore de credentials TikTok. Dérouler le funnel complet avec
+un transport **mock** déterministe, sans réseau, sans secret — et sans jamais
+que le mock soit le défaut.
+
+== Livré
+
+* `MockHttpTransport` (buildSrc) : simule `init` (`publish_id`/`upload_url`),
+  upload (`201`) et `status` (`PUBLISH_COMPLETE`) en mémoire.
+* `PublishCampaignToTikTokTask` :
+  * `mock` (`@Input`, convention `false`) — opt-in `-PtiktokMock=true` ;
+  * en mode mock, credentials placeholder (`accessToken=mock`), transport mock,
+    rapport marqué `"mock": true` ;
+  * `-PtiktokOutput` pour écrire un rapport par langue.
+* Câblage racine : `-PtiktokMock`, `-PtiktokOutput` ; `calendarPublished` accepte
+  désormais un **répertoire** (`fileTree *.json`).
+* Test : `PublishCampaignToTikTokTaskTest` (+1) — mock sans credentials →
+  `PUBLISHED`, `mock=true`, `mock-1`.
+
+== Dogfooding mocké (asset réel `hyperframes-demo.mp4`, 28 Mo)
+
+Manifeste 3 cellules : TIKTOK fr, TIKTOK en, YOUTUBE fr.
+
+[cols="2,5", options="header"]
+|===
+| Étape | Résultat mesuré
+
+| `publishCampaignToTikTok` fr (mock)
+| `PUBLISHED` `mock-1`, rapport `mock=true`, `remoteStatus=PUBLISH_COMPLETE`.
+
+| `publishCampaignToTikTok` en (mock)
+| `PUBLISHED` `mock-1`, rapport `mock=true`.
+
+| `planCampaignCalendar`
+| **1 slot** (YOUTUBE fr, 2026-01-05, `perWeek=2`) ;
+  `skippedPublished = [TIKTOK|en, TIKTOK|fr]` — le chemin « déjà publié » est
+  prouvé.
+
+| `aggregateCampaignAnalytics`
+| `total=2, published=2, degraded=0, failed=0`, `byPlatform{TIKTOK:2}`,
+  `byLanguage{en:1, fr:1}`.
+|===
+
+== Gates
+
+* `./gradlew -p buildSrc test` : **30 tests**, 0 échec.
+* `./ci/run.sh test` VERT (buildSrc tests + build).
+* Preuve CI = run du commit poussé.
+
+== Reste (pilote)
+
+* Upload TikTok **réel** : fournir `tiktok.yaml` (gitignoré) et relancer sans
+  `-PtiktokMock`; le code de production n'est pas modifié par le mock.
+* Les rapports mock vivent sous `build/distribution/mock/` (jamais confondus avec
+  les rapports de production).

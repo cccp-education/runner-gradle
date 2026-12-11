@@ -323,3 +323,11 @@ analytics 1 degraded). 29 tests buildSrc 0 échec. Rapport
 `.agents/sessions/058-gbl-002-2-4-calendar-analytics-dogfooding.adoc`.
 
 '''
+
+== Session 058 (suite 2) — GBL-002-4 dogfooding mocké (2026-12-11)
+
+Sans credentials TikTok : `MockHttpTransport` (`-PtiktokMock=true`) simule
+init/upload/status en mémoire ; 2 publications mock (fr/en) `PUBLISHED`
+`mock=true`, calendrier 1 slot + 2 skipped, analytics 2 publiées. Upload réel =
+pilote. 30 tests buildSrc. Rapport
+`.agents/sessions/058-gbl-002-4-mock-funnel.adoc`.

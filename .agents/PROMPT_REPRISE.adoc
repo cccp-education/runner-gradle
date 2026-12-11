@@ -1,9 +1,17 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 60
+:session: 61
 :date: 2026-12-11
-:etat: ✅ S-058 — **GBL-002** : -1 TikTok ✅, -2 calendrier ✅, -3 analytics ✅, -4 dogfooding 🟡 local (upload TikTok réel = pilote). 29 tests buildSrc, CI `ci/run.sh test` verte.
+:etat: ✅ S-058 — **GBL-002** : -1 TikTok ✅, -2 calendrier ✅, -3 analytics ✅ (+ exposition dashboard `dashboard-plugin 0.0.9`), -4 dogfooding ✅ **mocké** (`-PtiktokMock`, 2 PUBLISHED, skip calendrier) ; upload réel = pilote. 30 tests buildSrc, CI verte.
 :epic_actif: GBL-002 (distribution)
-:epic_suivant: GBL-002-4 upload réel + cadence CAP-VIRAL (pilote) ; branchement dashboards de `campaign-analytics.json`.
+:epic_suivant: GBL-002-4 upload réel (credentials `tiktok.yaml` pilote) ; MEMPHIS catalogue `0.0.180` (dashboard `0.0.9`).
+
+== Session 058 (suite 2) — GBL-002-4 mocké
+
+* `MockHttpTransport` (buildSrc) + `-PtiktokMock` : funnel complet sur asset
+  réel sans credentials (2 PUBLISHED `mock=true`, calendrier 1 slot + 2 skipped,
+  analytics 2 publiées) ; `-PtiktokOutput` (rapport par langue) ;
+  `calendarPublished` accepte un répertoire. Rapport
+  `.agents/sessions/058-gbl-002-4-mock-funnel.adoc`.
 
 == Session 058 (suite) — GBL-002-2/3/4
 

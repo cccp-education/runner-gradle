@@ -104,4 +104,17 @@ class PublishCampaignToTikTokTaskTest {
 
         assertThat(dir.resolve("out/tiktok-publication.json")).doesNotExist()
     }
+
+    @Test
+    fun `mock mode publishes without credentials and marks the report`() {
+        val task = task(manifest(), credentials = null)
+        task.mock.set(true)
+
+        task.publishToTikTok()
+
+        val report = dir.resolve("out/tiktok-publication.json").toFile().readText()
+        assertThat(report).contains("\"status\" : \"PUBLISHED\"")
+        assertThat(report).contains("\"mock\" : true")
+        assertThat(report).contains("\"publishId\" : \"mock-1\"")
+    }
 }

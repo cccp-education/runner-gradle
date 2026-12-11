@@ -97,12 +97,16 @@ tasks.register<PublishCampaignToTikTokTask>("publishCampaignToTikTok") {
     description = "GBL-002-1 — distribute a CampaignBundle cell to TikTok (opt-in, degraded without network/credentials)"
     publishEnabled.set((project.findProperty("publishTikTok") as String?)?.toBoolean() ?: false)
     strict.set((project.findProperty("tiktokStrict") as String?)?.toBoolean() ?: false)
+    // GBL-002-4 — mock without credentials (`-PtiktokMock=true`), report marked mock=true.
+    mock.set((project.findProperty("tiktokMock") as String?)?.toBoolean() ?: false)
     language.set((project.findProperty("tiktokLanguage") as String?) ?: "fr")
     (project.findProperty("tiktokManifest") as String?)?.let {
         manifestFile.set(layout.projectDirectory.file(it))
     }
     credentialsFile.set(layout.projectDirectory.file((project.findProperty("tiktokCredentials") as String?) ?: "tiktok.yaml"))
-    outputFile.set(layout.buildDirectory.file("distribution/tiktok-publication.json"))
+    (project.findProperty("tiktokOutput") as String?)?.let {
+        outputFile.set(layout.projectDirectory.file(it))
+    } ?: outputFile.set(layout.buildDirectory.file("distribution/tiktok-publication.json"))
 }
 
 // ── GBL-002-2 — Calendrier éditorial déterministe (runner N3) ────────────────
@@ -115,8 +119,13 @@ tasks.register<PlanCampaignCalendarTask>("planCampaignCalendar") {
     (project.findProperty("calendarManifest") as String?)?.let {
         manifestFile.set(layout.projectDirectory.file(it))
     }
-    (project.findProperty("calendarPublished") as String?)?.let {
-        publishedReports.from(layout.projectDirectory.file(it))
+    (project.findProperty("calendarPublished") as String?)?.let { path ->
+        val file = layout.projectDirectory.file(path).asFile
+        if (file.isDirectory) {
+            publishedReports.from(fileTree(file) { include("*.json") })
+        } else {
+            publishedReports.from(file)
+        }
     }
     start.set((project.findProperty("calendarStart") as String?) ?: java.time.LocalDate.now().toString())
     perWeek.set(((project.findProperty("calendarPerWeek") as String?) ?: "3").toInt())

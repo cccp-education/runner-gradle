@@ -59,6 +59,14 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
     @get:Input
     abstract val strict: Property<Boolean>
 
+    /**
+     * Dogfooding mock (`-PtiktokMock=true`) : use the in-memory
+     * [MockHttpTransport] (no credentials, no network). Never the default; the
+     * report is marked `mock=true` so analytics can distinguish it.
+     */
+    @get:Input
+    abstract val mock: Property<Boolean>
+
     /** Read-only publication report (`tiktok-publication.json`). */
     @get:OutputFile
     abstract val outputFile: RegularFileProperty
@@ -66,6 +74,10 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
     /** Seam over HTTP — test-injectable. */
     @get:Internal
     var transport: HttpTransport = HttpClientTransport()
+
+    init {
+        mock.convention(false)
+    }
 
     @TaskAction
     fun publishToTikTok() {
@@ -94,10 +106,17 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
             degrade("video file not found: $video", bundle)
             return
         }
-        val credentials = TikTokCredentialsLoader.load(credentialsFile.orNull?.asFile)
-        if (credentials == null) {
-            degrade("no TikTok credentials (gitignored tiktok.yaml)", bundle)
-            return
+        val mockMode = mock.get()
+        val credentials =
+            TikTokCredentialsLoader.load(credentialsFile.orNull?.asFile)
+                ?: if (mockMode) {
+                    TikTokCredentials(accessToken = "mock")
+                } else {
+                    degrade("no TikTok credentials (gitignored tiktok.yaml)", bundle)
+                    return
+                }
+        if (mockMode) {
+            logger.lifecycle("publishCampaignToTikTok: MOCK transport — no network, report marked mock=true")
         }
 
         val publication =
@@ -107,8 +126,9 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
                 caption = bundle.caption,
                 hashtags = bundle.hashtags,
             )
-        val result = TikTokPublisher(transport).publish(publication, credentials)
-        writeReport(bundle, result)
+        val effectiveTransport = if (mockMode) MockHttpTransport() else transport
+        val result = TikTokPublisher(effectiveTransport).publish(publication, credentials)
+        writeReport(bundle, result, mockMode)
         when (result) {
             is TikTokPublicationResult.Published ->
                 logger.lifecycle(
@@ -133,7 +153,7 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
         bundle: Bundle? = null,
     ) {
         logger.warn("publishCampaignToTikTok: degraded — {}", reason)
-        writeReport(bundle, TikTokPublicationResult.Degraded(reason))
+        writeReport(bundle, TikTokPublicationResult.Degraded(reason), mock.get())
         if (strict.get()) throw GradleException(reason)
     }
 
@@ -171,9 +191,11 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
     private fun writeReport(
         bundle: Bundle?,
         result: TikTokPublicationResult,
+        mock: Boolean,
     ) {
         val node: ObjectNode = MAPPER.createObjectNode()
         node.put("platform", "TIKTOK")
+        node.put("mock", mock)
         bundle?.let {
             node.put("language", it.language)
             node.put("videoFile", it.videoFile)

@@ -25,7 +25,7 @@ publiée). YouTube upload reste **gelé** (D5).
 | GBL-002-1 | TikTok — `TikTokPublishCommand` (pur), adaptateur N1 `HttpTransport`, tâche `publishCampaignToTikTok`, `tiktok.yaml` gitignoré, dégradé sans réseau | 5 | ✅ S-058
 | GBL-002-2 | Calendrier — `CampaignCalendar` pur (2-3/semaine, ordre déterministe, dédoublonnage, skip publiés) + tâche + BDD | 4 | ✅ S-058 (7 tests)
 | GBL-002-3 | Analytics — ingestion read-only + agrégat exposé à ALGER/Brooklin Flow | 3 | ✅ S-058 (4 tests)
-| GBL-002-4 | Dogfooding du funnel — 2-3 capsules/semaine réelles, distribution hors YouTube, rapport | 2 | 🟡 S-058 partiel — funnel local sur asset réel ; upload TikTok réel + cadence CAP-VIRAL = pilote
+| GBL-002-4 | Dogfooding du funnel — 2-3 capsules/semaine réelles, distribution hors YouTube, rapport | 2 | ✅ S-058 (mock) — funnel complet sur asset réel avec `MockHttpTransport` (`-PtiktokMock`) : 2 PUBLISHED mock, 1 slot calendrier, analytics 2 publiées ; upload TikTok réel = pilote
 | *Total* | | *14* |
 |===
 
