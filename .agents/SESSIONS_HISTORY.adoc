@@ -297,3 +297,13 @@ Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 [2026-12-04] Session 050 — adoption `workspace-catalog/BOM 0.0.164` (`plantuml 0.0.22`, `document 0.0.37`) ; cheroliv `zh` re-run (0123 résolu, 0104 PENDING), suites VERT, bake VERT. Rapport `.agents/sessions/050-adoption-0.0.164.adoc`.
 
 [2026-12-04] Session 051 — adoption `workspace-catalog/BOM 0.0.165` (`document 0.0.38`, `plantuml 0.0.22`) ; cheroliv bake VERT. Rapport `.agents/sessions/051-adoption-0.0.165.adoc`.
+
+
+text:::
+
+== Kotlin 2.5.0 alignment (2026-12-11)
+
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+text:::
