@@ -4,7 +4,7 @@
 _Regles absolues_ : voir `AGENT.adoc`
 _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 _DAG_ : N3 — Orchestration (Regle 4bis)
-_Derniere mise a jour_ : 2026-12-11 (Session **058** — **GBL-002-1** ✅ : adaptateur TikTok N3 dans `buildSrc` (seam N1 `video.kernel.publish`), tâche `publishCampaignToTikTok` opt-in, `tiktok.yaml` gitignoré, dégradé sans réseau ; 18 tests buildSrc ; `ci/run.sh test` exécute les tests buildSrc. Rapport `.agents/sessions/058-gbl-002-1-tiktok.adoc`.)_
+_Derniere mise a jour_ : 2026-12-11 (Session **058** — **GBL-002** : -1 TikTok ✅ (seam N1 `video.kernel.publish`, `tiktok.yaml` gitignoré), -2 calendrier ✅ (`CampaignCalendar`), -3 analytics ✅ (agrégat read-only), -4 dogfooding 🟡 local (asset réel, upload distant = pilote) ; 29 tests buildSrc ; `ci/run.sh test` exécute les tests buildSrc. Rapports `.agents/sessions/058-gbl-002-*.adoc`.)_
 
 _Derniere mise a jour_ : 2026-12-10 (Session **052** — adoption `workspace-catalog/BOM 0.0.166 → 0.0.170` (bakery `0.0.52/0.0.53`, document `0.0.39/0.0.40/0.0.41`) ; `buildEnvironment` résout `document-plugin:0.0.38 -> 0.0.41` ; déploiements `e709e8d4` → `f4006bc3`. Rapport `.agents/sessions/052-adoption-0.0.166-0.0.170.adoc`.)_
 

@@ -1,16 +1,17 @@
 = PROMPT_REPRISE — runner-gradle (résumé)
-:session: 059
+:session: 060
 :date: 2026-12-11
-:etat: ✅ S-058 — **GBL-002-1** : adaptateur TikTok N3 (`buildSrc`, seam N1 `video.kernel.publish`), tâche `publishCampaignToTikTok` opt-in, 18 tests, `ci/run.sh test` exécute les tests buildSrc.
+:etat: ✅ S-058 — **GBL-002** : -1 TikTok, -2 calendrier, -3 analytics ✅ ; -4 dogfooding 🟡 local (asset réel, upload distant = pilote). 29 tests buildSrc ; `ci/run.sh test` les exécute.
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 059).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 060).
 
-Résumé : catalogue `ws`/BOM `0.0.178` (adoption en cours, déjà publié Central) ;
-distribution TikTok livrée (US-1/4 de GBL-002). Aucune publication (N3).
+Résumé : catalogue `ws`/BOM `0.0.178` (résolvable) ; distribution livrée côté
+N3 (TikTok/calendrier/analytics). Aucune publication (N3).
 
 == Backlog
 
-* GBL-002-2 calendrier `CampaignCalendar` ; -3 analytics ; -4 dogfooding.
+* GBL-002-4 : upload TikTok réel + cadence CAP-VIRAL (pilote) ; branchement
+  dashboards de `campaign-analytics.json`.
 
 == Rappels
 

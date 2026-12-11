@@ -314,4 +314,12 @@ publisher `HttpTransport`, tâche `publishCampaignToTikTok` opt-in et dégradée
 sans réseau. 18 tests buildSrc 0 échec ; `ci/run.sh test` les exécute. Rapport
 `.agents/sessions/058-gbl-002-1-tiktok.adoc`.
 
+== Session 058 (suite) — GBL-002-2/3/4 (2026-12-11)
+
+Calendrier déterministe (`CampaignCalendar`, 2-3/semaine, skip des publiés),
+analytics read-only (`CampaignAnalytics`, D4) et dogfooding local du funnel sur
+un asset réel (TikTok `DEGRADED` faute de credentials, calendrier 3 slots,
+analytics 1 degraded). 29 tests buildSrc 0 échec. Rapport
+`.agents/sessions/058-gbl-002-2-4-calendar-analytics-dogfooding.adoc`.
+
 '''

@@ -1,9 +1,18 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 59
+:session: 60
 :date: 2026-12-11
-:etat: ✅ S-058 — **GBL-002-1** : adaptateur TikTok N3 (buildSrc) sur le seam N1 `video.kernel.publish` ; `publishCampaignToTikTok` opt-in, 18 tests buildSrc, CI `ci/run.sh test` mise à jour.
-:epic_actif: GBL-002 (distribution) — US-1/4 livrée
-:epic_suivant: GBL-002-2 (calendrier `CampaignCalendar`) puis -3 analytics, -4 dogfooding.
+:etat: ✅ S-058 — **GBL-002** : -1 TikTok ✅, -2 calendrier ✅, -3 analytics ✅, -4 dogfooding 🟡 local (upload TikTok réel = pilote). 29 tests buildSrc, CI `ci/run.sh test` verte.
+:epic_actif: GBL-002 (distribution)
+:epic_suivant: GBL-002-4 upload réel + cadence CAP-VIRAL (pilote) ; branchement dashboards de `campaign-analytics.json`.
+
+== Session 058 (suite) — GBL-002-2/3/4
+
+* `CampaignCalendar` pur + `PlanCampaignCalendarTask` (2-3/semaine, ordre
+  déterministe, skip des publiés) ; `CampaignAnalytics` + `AggregateCampaignAnalyticsTask`
+  (read-only, D4) ; dogfooding local sur asset réel (TikTok `DEGRADED`, calendrier
+  3 slots, analytics 1 degraded).
+* `mustRunAfter` explicite pour la validation Gradle. 29 tests buildSrc.
+* Rapport `.agents/sessions/058-gbl-002-2-4-calendar-analytics-dogfooding.adoc`.
 
 == Session 058 — GBL-002-1 (TikTok, N3)
 

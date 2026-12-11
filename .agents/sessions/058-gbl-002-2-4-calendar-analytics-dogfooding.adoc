@@ -1,0 +1,69 @@
+= Session 058 (suite) — GBL-002-2/3/4 : calendrier, analytics, dogfooding
+
+:date: 2026-12-11
+:borough: New Jersey
+:epic: GBL-002 (distribution)
+:statut: GBL-002-2 ✅ · GBL-002-3 ✅ · GBL-002-4 🟡 (local, upload distant = pilote)
+
+== GBL-002-2 — Calendrier éditorial (N3)
+
+* `CampaignCalendar` pur : clé `platform|language|videoFile` (le `CampaignBundle`
+  n'a pas d'id), dédoublonnage, **skip des bundles déjà publiés** (lus dans les
+  rapports de distribution), ordre déterministe, 2-3 slots/semaine
+  (Mon/Wed/Fri, `perWeek` validé `2..3`).
+* `PlanCampaignCalendarTask` → `build/distribution/campaign-calendar.json`
+  (`-PcalendarManifest`, `-PcalendarStart`, `-PcalendarPerWeek`, opt.
+  `-PcalendarPublished`).
+* Tests : 5 unit (3/semaine, 2/semaine, dédoublonnage, skip, `perWeek` invalide)
+  + 2 task (plan, manifest absent → plan vide).
+
+== GBL-002-3 — Analytics read-only (N3)
+
+* `CampaignAnalytics` pur : ingestion des rapports (`status`,`platform`,
+  `language`,`videoFile`,`publishId`), totaux `published/degraded/failed`,
+  `byPlatform`/`byLanguage`, liste ordonnée. Aucune écriture plateforme,
+  aucune décision (D4) ; les fichiers sans `status` (calendrier) sont ignorés.
+* `AggregateCampaignAnalyticsTask` → `build/distribution/campaign-analytics.json`
+  (ALGER / Brooklin Flow).
+* Tests : 3 unit (comptages, ordre, vide) + 1 task (2 rapports + calendrier
+  ignoré).
+
+== GBL-002-4 — Dogfooding du funnel (local)
+
+Asset **réel** : `foundry/public/hyperframes-gradle/demo-video/out/hyperframes-demo.mp4`
+(28 Mo). Manifeste `CampaignBundle` à 3 cellules (TIKTOK fr/en, YOUTUBE fr).
+
+[cols="2,5", options="header"]
+|===
+| Étape | Résultat mesuré
+
+| `publishCampaignToTikTok` (fr)
+| `DEGRADED` — `no TikTok credentials (gitignored tiktok.yaml)` ; rapport écrit.
+  L'upload distant n'est **pas** exercé (pas de credentials pilote).
+
+| `planCampaignCalendar`
+| 3 slots ordonnés `TIKTOK|en`, `TIKTOK|fr`, `YOUTUBE|fr` aux dates
+  2026-01-05, 2026-01-07, 2026-01-12 (`perWeek=2`), `skippedPublished: []`.
+
+| `aggregateCampaignAnalytics`
+| `total=1, published=0, degraded=1, failed=0`, `byPlatform{TIKTOK:1}`,
+  `byLanguage{fr:1}`.
+|===
+
+*Correctif Gradle* : `mustRunAfter` explicite entre `aggregateCampaignAnalytics`
+et les producteurs de `build/distribution` (validation d'implicit dependency).
+
+== Gates
+
+* `./gradlew -p buildSrc test` : **29 tests**, 0 échec (TikTok 15 + calendrier 7
+  + analytics 4 + …).
+* `./ci/run.sh test` VERT (buildSrc tests + `./gradlew build -PsiteName=ci`).
+* Preuve CI = run du commit poussé.
+
+== Reste
+
+* GBL-002-4 : upload TikTok **réel** (credentials pilote) et cadence
+  « 2-3 capsules/semaine » produites par CAP-VIRAL ; le chemin
+  `PUBLISHED`/skip est couvert par les tests.
+* GBL-002-3 : branchement côté dashboards (ALGER/Brooklin Flow) de l'agrégat
+  `campaign-analytics.json`.

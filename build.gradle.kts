@@ -1,3 +1,5 @@
+import runner.distribution.AggregateCampaignAnalyticsTask
+import runner.distribution.PlanCampaignCalendarTask
 import runner.distribution.PublishCampaignToTikTokTask
 
 // Fix conflit classpath : Gradle 9.6.1 épingle le Kotlin embarqué (strictly 2.5.0)
@@ -102,3 +104,53 @@ tasks.register<PublishCampaignToTikTokTask>("publishCampaignToTikTok") {
     credentialsFile.set(layout.projectDirectory.file((project.findProperty("tiktokCredentials") as String?) ?: "tiktok.yaml"))
     outputFile.set(layout.buildDirectory.file("distribution/tiktok-publication.json"))
 }
+
+// ── GBL-002-2 — Calendrier éditorial déterministe (runner N3) ────────────────
+// 2-3 capsules/semaine, ordre déterministe, dédoublonnage par bundle, skip des
+// bundles déjà publiés (rapports de distribution). Sortie read-only pour le
+// pilote et les dashboards.
+tasks.register<PlanCampaignCalendarTask>("planCampaignCalendar") {
+    group = "distribution"
+    description = "GBL-002-2 — plan the editorial calendar from CampaignBundle cells (deterministic, skips published)"
+    (project.findProperty("calendarManifest") as String?)?.let {
+        manifestFile.set(layout.projectDirectory.file(it))
+    }
+    (project.findProperty("calendarPublished") as String?)?.let {
+        publishedReports.from(layout.projectDirectory.file(it))
+    }
+    start.set((project.findProperty("calendarStart") as String?) ?: java.time.LocalDate.now().toString())
+    perWeek.set(((project.findProperty("calendarPerWeek") as String?) ?: "3").toInt())
+    outputFile.set(layout.buildDirectory.file("distribution/campaign-calendar.json"))
+}
+
+// ── GBL-002-3 — Agrégat analytics read-only (ALGER / Brooklin Flow) ──────────
+// Ingestion des rapports de distribution (fichiers JSON), agrégat exposé aux
+// dashboards. Aucune écriture plateforme, aucune décision de contenu (D4).
+tasks.register<AggregateCampaignAnalyticsTask>("aggregateCampaignAnalytics") {
+    group = "distribution"
+    description = "GBL-002-3 — read-only aggregate of the distribution reports (ALGER/Brooklin Flow)"
+    val reportsPath = project.findProperty("analyticsReports") as String?
+    if (reportsPath != null) {
+        val file = layout.projectDirectory.file(reportsPath).asFile
+        if (file.isDirectory) {
+            reportFiles.from(fileTree(file) { include("*.json") })
+        } else {
+            reportFiles.from(file)
+        }
+    } else {
+        reportFiles.from(
+            fileTree(layout.buildDirectory.dir("distribution")) {
+                include("*.json")
+                exclude("campaign-calendar.json")
+                exclude("campaign-analytics.json")
+            },
+        )
+    }
+    outputFile.set(layout.buildDirectory.file("distribution/campaign-analytics.json"))
+}
+
+// GBL-002 — ordering: analytics reads the reports produced by the publishers,
+// and the calendar may read a publication report. Explicit ordering avoids
+// Gradle's implicit-dependency validation on build/distribution.
+tasks.named("planCampaignCalendar") { mustRunAfter("publishCampaignToTikTok") }
+tasks.named("aggregateCampaignAnalytics") { mustRunAfter("publishCampaignToTikTok", "planCampaignCalendar") }
