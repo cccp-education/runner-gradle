@@ -1,17 +1,16 @@
 = PROMPT_REPRISE — runner-gradle (résumé)
-:session: 053
-:date: 2026-12-10
-:etat: ✅ S-052 — adoption catalogue/BOM 0.0.166 → 0.0.170 (bakery 0.0.52/0.0.53, document 0.0.39/0.0.40/0.0.41).
+:session: 059
+:date: 2026-12-11
+:etat: ✅ S-058 — **GBL-002-1** : adaptateur TikTok N3 (`buildSrc`, seam N1 `video.kernel.publish`), tâche `publishCampaignToTikTok` opt-in, 18 tests, `ci/run.sh test` exécute les tests buildSrc.
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 053).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 059).
 
-Résumé : `ws` catalogue + force BOM à `0.0.170` ; résolutions vérifiées
-`bakery-plugin:0.0.53`, `document-plugin:0.0.38 -> 0.0.41` ; bakes cheroliv.com
-21 variantes, déploiements `e709e8d4` → `f4006bc3`. Aucune publication (N3).
+Résumé : catalogue `ws`/BOM `0.0.179` (adoption en cours, déjà publié Central) ;
+distribution TikTok livrée (US-1/4 de GBL-002). Aucune publication (N3).
 
 == Backlog
 
-* Prochain catalogue/BOM ; `RUN-I18N-ARTIFACT` (traduction) différé.
+* GBL-002-2 calendrier `CampaignCalendar` ; -3 analytics ; -4 dogfooding.
 
 == Rappels
 

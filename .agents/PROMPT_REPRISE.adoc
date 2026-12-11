@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 57
+:session: 59
 :date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. ✅ S-055 — adoption catalogue/BOM 0.0.174 + `-PiaParseRepairEnabled` (document 0.0.44, bakery 0.0.54).
-:epic_actif: aucun
-:epic_suivant: suivre le prochain catalogue ; convergence cheroliv.com (S-107).
+:etat: ✅ S-058 — **GBL-002-1** : adaptateur TikTok N3 (buildSrc) sur le seam N1 `video.kernel.publish` ; `publishCampaignToTikTok` opt-in, 18 tests buildSrc, CI `ci/run.sh test` mise à jour.
+:epic_actif: GBL-002 (distribution) — US-1/4 livrée
+:epic_suivant: GBL-002-2 (calendrier `CampaignCalendar`) puis -3 analytics, -4 dogfooding.
+
+== Session 058 — GBL-002-1 (TikTok, N3)
+
+* `buildSrc/src/main/kotlin/runner/distribution/` : `TikTokPublishCommand` pur,
+  `TikTokCredentials(+Loader)` (`tiktok.yaml` gitignoré), `TikTokPublisher`
+  (adaptateur `HttpTransport`, JDK `HttpClient`), `PublishCampaignToTikTokTask`.
+* Câblage : tâche `publishCampaignToTikTok` (`-PpublishTikTok`, `-PtiktokManifest`,
+  `-PtiktokLanguage`, `-PtiktokCredentials`, `-PtiktokStrict`) ; `ci/run.sh test`
+  exécute `./gradlew -p buildSrc test`.
+* Preuves : 18 tests buildSrc 0 échec ; dogfooding CLI `DEGRADED` sans
+  credentials ; `ci/run.sh test` VERT. Rapport
+  `.agents/sessions/058-gbl-002-1-tiktok.adoc`.
 
 == Session 055 — adoption 0.0.173 → 0.0.174
 

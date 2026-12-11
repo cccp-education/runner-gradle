@@ -1,0 +1,55 @@
+= Session 058 — GBL-002-1 : adaptateur de publication TikTok (N3)
+
+:date: 2026-12-11
+:borough: New Jersey
+:epic: GBL-002 (distribution) — US-1/4
+:statut: GBL-002-1 ✅
+
+== Mission
+
+« Attaque GBL-002. » Premier US exécutable du cadrage
+`.agents/CADRAGE_EPIC_GBL_002_DISTRIBUTION.adoc` : TikTok, consommateur N3 du
+seam N1 `video.kernel.publish`, sans dépendre de l'upload YouTube (gelé).
+
+== Décision d'architecture (build logic)
+
+Le cadrage (D1/D3) situe la distribution dans `runner-gradle` (N3). Runner est
+**build-script only** (AGENT : pas de `src/main/kotlin` de plugin). La logique de
+distribution vit donc dans **`buildSrc/src/main/kotlin/runner/distribution/`** :
+build logic compilée avec le build, **jamais publiée**, jamais un plugin Gradle.
+L'AGENT a été précisé en conséquence.
+
+== Livré (GBL-002-1)
+
+* `TikTokCredentials` + `TikTokCredentialsLoader` : `tiktok.yaml` **gitignoré**
+  (D6), jeton rédigé dans `toString`, champs manquants listés sans valeur.
+* `TikTokPublishCommand` (pur) : `init` (post_info + source_info), chunk `PUT`
+  (`Content-Range`), `status/fetch` ; builders/parsers JSON manuels, **aucun SDK
+  TikTok**, aucun Jackson sur le fil (pattern `YouTubePublishCommand`).
+* `TikTokPublisher` : adaptateur N3 du seam `video.kernel.publish.HttpTransport`
+  (`HttpClientTransport` = JDK `HttpClient`) ; **ne lève jamais** —
+  `Published`/`Degraded`/`Failed`.
+* `PublishCampaignToTikTokTask` : lit `viral-campaign.json` (contrat
+  `CampaignBundle` de capsule), sélectionne la cellule `TIKTOK` × langue,
+  publie, écrit `build/distribution/tiktok-publication.json` ; opt-in
+  (`-PpublishTikTok=true`), dégradé sans credentials/réseau, `strict` opt-in.
+* Câblage racine : tâche `publishCampaignToTikTok` (groupe `distribution`,
+  `-PtiktokManifest`, `-PtiktokLanguage`, `-PtiktokCredentials`,
+  `-PtiktokStrict`). `ci/run.sh test` exécute aussi `./gradlew -p buildSrc test`.
+
+== Preuves
+
+* `./gradlew -p buildSrc test` : **18 tests**, 0 échec — command (6), publisher
+  (5, transport factice : init/upload/status, refus, exception réseau), loader
+  (4), task (3 : Published via transport factice, DEGRADED sans credentials,
+  no-op si désactivé).
+* Dogfooding CLI : manifeste `/tmp` + `-PpublishTikTok=true` sans `tiktok.yaml`
+  → `BUILD SUCCESSFUL`, rapport `DEGRADED` (`no TikTok credentials ...`).
+* `./ci/run.sh test` VERT (buildSrc tests + `./gradlew build -PsiteName=ci`).
+  Preuve CI = run du commit poussé.
+
+== Reste GBL-002
+
+* GBL-002-2 calendrier (`CampaignCalendar` pur + tâche de planification).
+* GBL-002-3 dashboard analytics (agrégat read-only ALGER/Brooklin Flow).
+* GBL-002-4 dogfooding du funnel (2-3 capsules/semaine réelles).

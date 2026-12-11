@@ -8,6 +8,7 @@ build/
 *.pem
 *.key
 credentials.*
+tiktok.yaml
 site.yml
 
 # Artefacts JBake — générés par le plugin bakery de runner-gradle

@@ -306,4 +306,12 @@ Rapport `.agents/sessions/041-gbl-013-us6-bakery-0.0.39.adoc`.
 * Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
+== Session 058 — GBL-002-1 : TikTok N3 (2026-12-11)
+
+Adaptateur TikTok dans `buildSrc` (build logic N3, seam N1
+`video.kernel.publish`) : commande pure, credentials `tiktok.yaml` gitignoré,
+publisher `HttpTransport`, tâche `publishCampaignToTikTok` opt-in et dégradée
+sans réseau. 18 tests buildSrc 0 échec ; `ci/run.sh test` les exécute. Rapport
+`.agents/sessions/058-gbl-002-1-tiktok.adoc`.
+
 '''

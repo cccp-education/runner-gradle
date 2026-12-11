@@ -10,6 +10,8 @@ job="${1:-}"
 channel="${CHANNEL:-central}"
 case "$job" in
   fast|test)
+    # GBL-002 — build logic (buildSrc) tests: TikTok publisher/command/loader.
+    ./gradlew -p buildSrc test --no-daemon --console=plain
     ./gradlew build -PsiteName="${SITE_NAME:-ci}" -Pchannel="$channel" --no-daemon --console=plain
     ;;
   *)

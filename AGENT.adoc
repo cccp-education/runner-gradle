@@ -18,7 +18,13 @@
 **Nom** : runner-gradle — point d'entree unique du workspace, build script only
 **Stack** : Kotlin DSL Gradle, `includeBuild()` pour plugins N0/N1/N2 en dev mode
 **Role dans le DAG** : N3 — Orchestration (voir `AGENT_GOVERNANCE.adoc` → Regle 4bis)
-**N'EST PAS** un plugin Gradle — pas de `src/main/kotlin`, pas de `publishToMavenLocal`
+**N'EST PAS** un plugin Gradle — pas de `src/main/kotlin` de plugin, pas de `publishToMavenLocal`
+
+*Exception GBL-002 (distribution N3)* : la logique de distribution (TikTok,
+calendrier, analytics) vit dans `buildSrc/src/main/kotlin/runner/distribution/`.
+C'est de la **build logic** (compilée avec le build, jamais publiée, jamais un
+plugin Gradle) — pas un `src/main/kotlin` de plugin. Ses tests tournent via
+`./gradlew -p buildSrc test` (câblé dans `ci/run.sh`).
 
 Le projet `runner-gradle/` orchestre la flotte de plugins Gradle (N0→N2) depuis un seul
 `build.gradle.kts`. Il sert d'interface CLI pour le developpeur et d'API pour le SaaS Edster.

@@ -12,6 +12,23 @@ _Antérieure : 2026-12-01 (S-043 — adoption `bakery-plugin 0.0.42` via `worksp
 _Dernière mise à jour : 2026-11-13 (S-039 — CNV-17 JitPack canal unique : catalogue `ws`/plateforme `0.0.136`, shims `conventions-plugin:0.0.17` + `bakery-plugin:0.0.38`. Consommateur terminal, aucune publication.)_
 _Antérieure : 2026-11-10 (S-038 — shim JitPack `education.cccp.bakery` → `bakery-plugin 0.0.38`, BKY-CI-MIRROR / `pushCiMirror`.)_
 
+== 🟡 EPIC GBL-002 — Distribution du contenu (N3)
+
+*Cadrage* : `.agents/CADRAGE_EPIC_GBL_002_DISTRIBUTION.adoc` (root `.agents/`).
+Contrat d'entrée = `CampaignBundle` (capsule CAP-VIRAL). Distribution N3 dans
+runner (`buildSrc/src/main/kotlin/runner/distribution/`, build logic non
+publiée). YouTube upload reste **gelé** (D5).
+
+[cols="1,5,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+| GBL-002-1 | TikTok — `TikTokPublishCommand` (pur), adaptateur N1 `HttpTransport`, tâche `publishCampaignToTikTok`, `tiktok.yaml` gitignoré, dégradé sans réseau | 5 | ✅ S-058
+| GBL-002-2 | Calendrier — `CampaignCalendar` pur (2-3/semaine, ordre déterministe, dédoublonnage, skip publiés) + tâche + BDD | 4 | 🟡 À FAIRE
+| GBL-002-3 | Analytics — ingestion read-only + agrégat exposé à ALGER/Brooklin Flow | 3 | 🟡 À FAIRE
+| GBL-002-4 | Dogfooding du funnel — 2-3 capsules/semaine réelles, distribution hors YouTube, rapport | 2 | 🟡 À FAIRE
+| *Total* | | *14* |
+|===
+
 == ✅ S-105 — adoption catalogue/BOM 0.0.166 → 0.0.170 (2026-12-10)
 
 *Contexte* : reprise cheroliv.com S-105 ; le runner reste le consommateur N3

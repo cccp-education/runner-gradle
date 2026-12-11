@@ -1,3 +1,5 @@
+import runner.distribution.PublishCampaignToTikTokTask
+
 // Fix conflit classpath : Gradle 9.6.1 épingle le Kotlin embarqué (strictly 2.5.0)
 // en conflit avec les constraints platform workspace-bom (2.5.0) tirées transitivement
 // via bakery-plugin → document-plugin → plantuml-plugin → workspace-bom.
@@ -14,7 +16,7 @@ buildscript {
             // S-084 — the catalog 0.0.121 declares document-plugin 0.0.29 (P2,
             // structural delta) and plantuml-plugin 0.0.16 (every diagram type in
             // the syntax gate). No plugin override is needed anymore.
-            force("education.cccp:workspace-bom:0.0.174")
+            force("education.cccp:workspace-bom:0.0.179")
             // PLT-DIAGRAM-OWNERSHIP US-5 (S-221) — CHE-DIAGRAM D1 (white diagrams).
             // The bake classpath pulls `net.sf.saxon:Saxon-HE:11.4` via
             // `document-plugin -> epubcheck:5.2.1`. PlantUML serialises its SVG
@@ -82,3 +84,21 @@ if ((project.findProperty("iaParseRepairEnabled") as String?)?.toBoolean() == tr
     }
 }
 
+
+// ── GBL-002-1 — Distribution TikTok (runner N3, opt-in) ──────────────────────
+// Consomme le `CampaignBundle` de capsule (CAP-VIRAL) via `viral-campaign.json`
+// et publie une cellule (platform=TIKTOK, language) à travers le seam N1
+// `video.kernel.publish`. Désactivé par défaut : `-PpublishTikTok=true`.
+// Credentials : `tiktok.yaml` gitignoré (D6), jamais dans le build script.
+tasks.register<PublishCampaignToTikTokTask>("publishCampaignToTikTok") {
+    group = "distribution"
+    description = "GBL-002-1 — distribute a CampaignBundle cell to TikTok (opt-in, degraded without network/credentials)"
+    publishEnabled.set((project.findProperty("publishTikTok") as String?)?.toBoolean() ?: false)
+    strict.set((project.findProperty("tiktokStrict") as String?)?.toBoolean() ?: false)
+    language.set((project.findProperty("tiktokLanguage") as String?) ?: "fr")
+    (project.findProperty("tiktokManifest") as String?)?.let {
+        manifestFile.set(layout.projectDirectory.file(it))
+    }
+    credentialsFile.set(layout.projectDirectory.file((project.findProperty("tiktokCredentials") as String?) ?: "tiktok.yaml"))
+    outputFile.set(layout.buildDirectory.file("distribution/tiktok-publication.json"))
+}
