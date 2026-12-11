@@ -5,7 +5,7 @@
 
 La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 059).
 
-Résumé : catalogue `ws`/BOM `0.0.179` (adoption en cours, déjà publié Central) ;
+Résumé : catalogue `ws`/BOM `0.0.178` (adoption en cours, déjà publié Central) ;
 distribution TikTok livrée (US-1/4 de GBL-002). Aucune publication (N3).
 
 == Backlog
