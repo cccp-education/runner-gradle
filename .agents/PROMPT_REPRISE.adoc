@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — runner-gradle
 :session: 60
 :date: 2026-12-14
-:etat: ✅ S-059 — SS-8b/8c : catalogue `0.0.216` (`bakery-plugin 0.0.73`) ; `verifySiteStructure` (cccp, magic-stick, talaria) + bakes réels ; tâches de maintenance `scanVariantDefects`/`scanCorruptedTranslations` disponibles (cheroliv : 0 défaut, 8 articles `hi`).
+:etat: ✅ S-059 — SS-8b/8c : catalogue `0.0.217` (`bakery-plugin 0.0.74`) ; `verifySiteStructure` (cccp, magic-stick, talaria) + bakes réels ; tâches de maintenance `scanVariantDefects`/`scanCorruptedTranslations` disponibles (cheroliv : 0 défaut, 8 articles `hi`).
 :epic_actif: BKY-SITE-STRUCTURES (SS-8b/8c) + GBL-002 (distribution)
 :epic_suivant: SS-8c talaria `pos` ; `deploy-talaria.yml` sans CC/IP ; GBL-002-4 upload réel (credentials pilote).
 

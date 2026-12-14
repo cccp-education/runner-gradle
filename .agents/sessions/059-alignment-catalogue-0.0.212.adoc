@@ -43,3 +43,13 @@ pour cccp et magic-stick ; reste `deploy-talaria.yml`.
   déclarés non cache-compatibles (option Gradle explicite), soit remplacement du
   plugin JBake par une invocation directe (`org.jbake.launcher.Main` via
   `ExecOperations`, pattern déjà utilisé par `BakeVariantsTask`).
+
+== Addendum — alignements suivants (2026-12-14)
+
+* `0.0.214` (`bakery 0.0.72`) puis `0.0.216` (`bakery 0.0.73`) : maintenance
+  des variantes disponible via `scanVariantDefects`/`scanCorruptedTranslations`.
+* `0.0.217` (`bakery 0.0.74`) : réouverture (`scan*`/`reopen*` frozen prose,
+  broken/incomplete diagrams, refusals) ; smoke `scanFrozenProse` sur cheroliv
+  (`de`) → 0 chemin (corpus convergé).
+* Le runner reste un consommateur pur : aucune logique métier, catalogues lus
+  depuis `education.cccp:workspace-catalog`.
