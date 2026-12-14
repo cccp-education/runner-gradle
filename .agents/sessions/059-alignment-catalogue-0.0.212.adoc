@@ -1,0 +1,45 @@
+= Rapport de session 059 — alignement catalogue `0.0.212` (bakery `0.0.71`)
+:session: 059
+:date: 2026-12-14
+:statut: CLOSE
+:epic: BKY-SITE-STRUCTURES SS-8b (cross-borough, piloté bakery)
+
+== Mission
+
+Rendre le runner capable d'exécuter la vérification de structure des sites
+(`verifySiteStructure`) livrée par `bakery-plugin 0.0.71`, pour adopter
+`cccp.education` et `magic-stick` comme instances `software-lib` data-free.
+
+== Livré
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.184 → 0.0.212` (canal `central`),
+  le runner résout `bakery-plugin 0.0.71` via `ws.plugins.bakery`.
+* `build.gradle.kts` : `force(education.cccp:workspace-bom:0.0.212)` (aligné sur
+  le catalogue ; évite une contrainte BOM plus ancienne que le plugin).
+* **Preuves locales** (Local = Build) :
+  `verifySiteStructure -PsiteName=cccp.education -PsiteStructureRoot=<site>` →
+  `OK — mode=software-lib` ; idem `magic-stick` ; `bake -PsiteName=cccp.education`
+  → `build/bake/{index,about,plugins,blog}.html`, `feed.xml`, `sitemap.xml`.
+* Commit `033b431`, pushé sur `main` (les workflows `office` checkout
+  `cccp-education/runner-gradle@main`).
+* Delta catalogue sans rupture build : `document 0.0.46`, `plantuml 0.0.23`,
+  `codebase 0.0.18`, `conventions 0.0.29`, `youtube-auth 0.0.4` inchangés ;
+  `buildSrc` reste épinglé sur `video-kernel 0.9.2` (littéral, non impacté).
+
+== Constat — `JBakeTask` et Configuration Cache
+
+Le runner active CC + Isolated Projects (commit `4735669`, 2026-12-13).
+`org.jbake.gradle.JBakeTask` n'est pas CC-compatible (sérialisation de
+`Project`/`Configuration`) : la chaîne
+`materializeTemplates → bake → bakeVariants → deploySite` échoue sous CC. Les
+workflows de déploiement de sites sont corrigés côté `office`
+(`-Dorg.gradle.configuration-cache=false -Dorg.gradle.unsafe.isolated-projects=false`)
+pour cccp et magic-stick ; reste `deploy-talaria.yml`.
+
+== Suite
+
+* SS-8c talaria `pos` (modèle + vérification + CC off).
+* Décider du traitement de fond : soit `bake`/`bakeVariants`/`publishSite`
+  déclarés non cache-compatibles (option Gradle explicite), soit remplacement du
+  plugin JBake par une invocation directe (`org.jbake.launcher.Main` via
+  `ExecOperations`, pattern déjà utilisé par `BakeVariantsTask`).

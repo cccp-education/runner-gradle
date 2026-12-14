@@ -1,9 +1,20 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 61
-:date: 2026-12-11
-:etat: ✅ S-058 — **GBL-002** : -1 TikTok ✅, -2 calendrier ✅, -3 analytics ✅ (+ exposition dashboard `dashboard-plugin 0.0.9`), -4 dogfooding ✅ **mocké** (`-PtiktokMock`, 2 PUBLISHED, skip calendrier) ; upload réel = pilote. 30 tests buildSrc, CI verte.
-:epic_actif: GBL-002 (distribution)
-:epic_suivant: GBL-002-4 upload réel (credentials `tiktok.yaml` pilote) ; MEMPHIS catalogue `0.0.180` (dashboard `0.0.9`).
+:session: 59
+:date: 2026-12-14
+:etat: ✅ S-059 — catalogue `0.0.212` (`bakery-plugin 0.0.71`) : `verifySiteStructure` opérationnel pour `cccp.education` + `magic-stick` (SS-8b), bake réel cccp OK.
+:epic_actif: BKY-SITE-STRUCTURES (SS-8b/8c) + GBL-002 (distribution)
+:epic_suivant: SS-8c talaria `pos` ; `deploy-talaria.yml` sans CC/IP ; GBL-002-4 upload réel (credentials pilote).
+
+== Session 059 — alignement catalogue `0.0.212` (2026-12-14)
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.184 → 0.0.212` (bakery `0.0.71`) ;
+  `build.gradle.kts` : `force(workspace-bom:0.0.212)`.
+* Preuves locales : `verifySiteStructure -PsiteName=cccp.education|magic-stick
+  -PsiteStructureRoot=<site>` → `OK — mode=software-lib` ; `bake -PsiteName=cccp.education`
+  → 4 pages + `feed.xml` + `sitemap.xml`.
+* Constat : `org.jbake.gradle.JBakeTask` incompatible Configuration Cache →
+  `publishSite` des deploys cccp/magic lancé sans CC/IP (reste talaria).
+* Rapport `.agents/sessions/059-alignment-catalogue-0.0.212.adoc`.
 
 == Session 058 (suite 2) — GBL-002-4 mocké
 

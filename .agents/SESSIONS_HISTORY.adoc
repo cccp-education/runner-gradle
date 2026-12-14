@@ -3,6 +3,11 @@
 
 |===
 | Session | Date | Type | EPIC(s) | Score
+| 059
+| 2026-12-14
+| build/adoption
+| **S-059 — alignement catalogue `0.0.212`** : `bakery-plugin 0.0.71` (tâches `captureSiteStructure`/`verifySiteStructure`), `force(workspace-bom:0.0.212)` ; preuves locales `verifySiteStructure` OK (`cccp.education`, `magic-stick`) + bake réel cccp ; `JBakeTask` incompatible Configuration Cache → deploys sans CC/IP. Rapport `.agents/sessions/059-alignment-catalogue-0.0.212.adoc`.
+| 9/10
 | 055
 | 2026-12-11
 | build/adoption
