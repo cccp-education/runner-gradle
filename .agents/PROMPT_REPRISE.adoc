@@ -1,9 +1,18 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 62
+:session: 63
 :date: 2026-12-15
-:etat: ✅ S-061 — catalogue/BOM `0.0.219` (`bakery-plugin 0.0.76`, domaine `bakery.i18n.deploy`) ; commit `1997355`.
+:etat: ✅ S-062 — catalogue/BOM `0.0.220` (`bakery-plugin 0.0.77`, fix `verifySiteStructure`) ; commit `c553327`, CI verte `49488317475`.
 :epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution)
 :epic_suivant: SS-8c talaria `pos` ; `deploy-talaria.yml` sans CC/IP ; GBL-002-4 upload réel (credentials pilote).
+
+== Session 062 — alignement catalogue `0.0.220` (2026-12-15)
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.219 → 0.0.220` ;
+  `build.gradle.kts` : `force(workspace-bom:0.0.220)`. `help` VERT ; commit `c553327` ;
+  CI `Test` verte `49488317475`.
+* Expose `bakery-plugin 0.0.77` ; `verifySiteStructure` sur cheroliv →
+  **OK — mode=personal-brand**.
+* Rapport `.agents/sessions/062-alignment-catalogue-0.0.220.adoc`.
 
 == Session 061 — alignement catalogue `0.0.219` (2026-12-15)
 

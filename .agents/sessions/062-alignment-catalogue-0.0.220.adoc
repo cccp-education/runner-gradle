@@ -1,0 +1,17 @@
+= Rapport de session 062 — alignement catalogue/BOM `0.0.220`
+:session: 062
+:date: 2026-12-15
+:statut: CLOSE
+:epic: BKY-SITE-STRUCTURES SS-7-1 (prérequis)
+
+== Livré
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.219 → 0.0.220` ;
+  `build.gradle.kts` : `force(workspace-bom:0.0.220)`.
+* `help` VERT ; commit `c553327` ; CI `Test` verte `49488317475`.
+* Expose `bakery-plugin 0.0.77` (fix `verifySiteStructure`) : `verifySiteStructure`
+  sur cheroliv → **OK — mode=personal-brand**.
+
+== Suite
+
+Aucune tâche runner nouvelle ; prochains catalogues au fil des releases.
