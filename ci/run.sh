@@ -10,8 +10,8 @@ job="${1:-}"
 channel="${CHANNEL:-central}"
 case "$job" in
   fast|test)
-    # GBL-002 — build logic (buildSrc) tests: TikTok publisher/command/loader.
-    ./gradlew -p buildSrc test --no-daemon --console=plain
+    # GBL-002-DIST-EXTRACT — buildSrc removed: the distribution logic now lives in
+    # video-kernel (N1) and capsule (N2); the runner only applies the capsule plugin.
     ./gradlew build -PsiteName="${SITE_NAME:-ci}" -Pchannel="$channel" --no-daemon --console=plain
     ;;
   *)
