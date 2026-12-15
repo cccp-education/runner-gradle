@@ -340,3 +340,5 @@ pilote. 30 tests buildSrc. Rapport
 == Session 388 — maintenance transverse (2026-12-12)
 
 Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres alignées sur le BOM 0.0.183 (jackson 2.21.2, cucumber 7.34.3, junit-platform 1.14.3, testcontainers 1.21.4, logback 1.5.32, mockito 5.23/6.2.3, assertj 3.27.7, docker-java 3.7.0, jgit 7.8, rdbc-pool 1.0.2, xz 1.12, asciidoctorj-diagram 3.2.1/1.2026.2). Changements build-only.
+
+[2026-12-15] Session 060 — **catalogue/BOM `0.0.218`** (`bakery-plugin 0.0.75`) : `settings.gradle.kts` catalogue `ws` `0.0.217 → 0.0.218`, `build.gradle.kts` `force(workspace-bom:0.0.218)` ; `help` VERT, CI `Test` verte `49452232214`. Expose la tâche `reportConvergence` ; smoke cheroliv 21 langues / 605 PENDING / 11/21. Rapport `.agents/sessions/060-alignment-catalogue-0.0.218.adoc`.

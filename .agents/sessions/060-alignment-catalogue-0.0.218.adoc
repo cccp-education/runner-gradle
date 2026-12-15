@@ -1,0 +1,20 @@
+= Rapport de session 060 — alignement catalogue/BOM `0.0.218`
+:session: 060
+:date: 2026-12-15
+:statut: CLOSE
+:epic: BKY-SITE-STRUCTURES (US-9g partie 3)
+
+== Livré
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.217 → 0.0.218`.
+* `build.gradle.kts` : `force(workspace-bom:0.0.218)`.
+* Résolution + `help` VERTS ; CI `Test` verte `49452232214`.
+* Le catalogue `0.0.218` expose `bakery-plugin 0.0.75` et sa nouvelle tâche
+  `reportConvergence` (rapport de convergence du work-state).
+* Smoke consommateur : cheroliv `reportConvergence` → **21 langues, 605 PENDING,
+  11/21 convergées**.
+
+== Suite
+
+* Consommateurs : cheroliv adopte `reportConvergence` (S-121) ; prochains
+  catalogues au fil des releases bakées.

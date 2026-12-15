@@ -1,9 +1,18 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 60
-:date: 2026-12-14
-:etat: ✅ S-059 — SS-8b/8c : catalogue `0.0.217` (`bakery-plugin 0.0.74`) ; `verifySiteStructure` (cccp, magic-stick, talaria) + bakes réels ; tâches de maintenance `scanVariantDefects`/`scanCorruptedTranslations` disponibles (cheroliv : 0 défaut, 8 articles `hi`).
-:epic_actif: BKY-SITE-STRUCTURES (SS-8b/8c) + GBL-002 (distribution)
+:session: 61
+:date: 2026-12-15
+:etat: ✅ S-060 — catalogue/BOM `0.0.218` (`bakery-plugin 0.0.75`) ; expose la tâche `reportConvergence` ; CI verte `49452232214`.
+:epic_actif: BKY-SITE-STRUCTURES (US-9g partie 3) + GBL-002 (distribution)
 :epic_suivant: SS-8c talaria `pos` ; `deploy-talaria.yml` sans CC/IP ; GBL-002-4 upload réel (credentials pilote).
+
+== Session 060 — alignement catalogue `0.0.218` (2026-12-15)
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.217 → 0.0.218` ;
+  `build.gradle.kts` : `force(workspace-bom:0.0.218)`.
+* `help` VERT ; CI `Test` verte `49452232214` ; expose `reportConvergence`
+  (bakery `0.0.75`).
+* Smoke cheroliv : 21 langues, 605 PENDING, 11/21 convergées.
+* Rapport `.agents/sessions/060-alignment-catalogue-0.0.218.adoc`.
 
 == Session 059 — alignement catalogue `0.0.212` (2026-12-14)
 
