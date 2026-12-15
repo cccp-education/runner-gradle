@@ -1,0 +1,94 @@
+= Cadrage — Extraction du code de distribution hors du runner (GBL-002-DIST-EXTRACT)
+:session: 065
+:date: 2026-12-15
+:statut: CADRÉ
+:epic: GBL-002 (distribution) — extraction cross-borough
+
+== Contexte
+
+Le runner (`foundry/public/runner-gradle`) est **N3** — orchestration, consommateur
+terminal, « zéro logique métier » (AGENTS.adoc). Or son **`buildSrc`** héberge
+`runner.distribution` : **10 fichiers de logique métier vidéo** apparus en **S-058**
+(GBL-002 TikTok + calendrier + analytics), documentés au PROMPT/historIQUE runner
+mais **à la mauvaise place**.
+
+Ces fichiers **importent déjà `video.kernel.publish.*`** (`HttpTransport`,
+`PublishHttpRequest`, `PublishHttpResponse`) : les **ports N1 de publication**
+existent (PUBLISH-ADAPTER-N1, S-200) ; le code TikTok a été bâti dessus mais vit
+dans le runner au lieu de ses propriétaires.
+
+== Audit (`buildSrc/src/main/kotlin/runner/distribution/`)
+
+[cols="3,1,3"]
+|===
+| Fichier | Nature | Cible
+
+| `TikTokPublishCommand` | **pur** (construit `PublishHttpRequest`, calqué sur `YouTubePublishCommand`) | video-kernel
+| `TikTokCredentials` + `Loader` | **pur** (lecture de fichier) | video-kernel
+| `TikTok.kt` (`TikTokPublication`, `TikTokPublicationResult`) | **pur** (modèle) | video-kernel
+| `TikTokPublisher` | **adaptateur réseau** (JDK `HttpClient`) | capsule (N2)
+| `CampaignCalendar` | **pur** mais lié à `CampaignBundle` (capsule) | capsule (N2)
+| `CampaignAnalytics` | **pur** mais lié à `CampaignBundle` (capsule) | capsule (N2)
+| `PublishCampaignToTikTokTask` | **tâche Gradle** (lit le manifeste `CampaignBundle`) | capsule (N2)
+| `PlanCampaignCalendarTask` | **tâche Gradle** | capsule (N2)
+| `AggregateCampaignAnalyticsTask` | **tâche Gradle** | capsule (N2)
+| `MockHttpTransport` | **test helper** | capsule (test)
+|===
+
+Constat : les pièces **pures** (commande, credentials, modèle) sont les sœurs de
+`YouTubePublishCommand`/`YouTubeCredentials` **déjà en N1** (`video-kernel`). Les
+pièces **réseau/Gradle/campagne** dépendent du `CampaignBundle` de **capsule** (N2)
+et n'ont rien à faire en N1 (pureté) ni en N3 (métier).
+
+== Décisions
+
+. **D1 — Pièces pures → `video-kernel` (N1)** : `TikTokPublishCommand`,
+   `TikTokCredentials(+Loader)`, `TikTokPublication`/`TikTokPublicationResult` dans
+   `video.kernel.publish`, à côté de l'implémentation YouTube. Aucun HTTP, aucun Gradle.
+. **D2 — Pièces réseau/Gradle/campagne → `capsule` (N2)** : `TikTokPublisher`
+   (adaptateur `HttpTransport`), `CampaignCalendar`, `CampaignAnalytics`, et les
+   3 tâches (`PublishCampaignToTikTokTask`, `PlanCampaignCalendarTask`,
+   `AggregateCampaignAnalyticsTask`) dans un nouveau domaine `capsule.distribution`
+   — elles dépendent de `CampaignBundle` (propriété capsule) et du réseau.
+   `MockHttpTransport` → tests capsule.
+. **D3 — Runner = zéro métier** : le runner ne garde que le **câblage `-P`** et
+   l'invocation des tâches capsule (`./gradlew -p capsule …` ou plugin appliqué) ;
+   `buildSrc/runner.distribution` **supprimé**.
+. **D4 — Ordre DAG** : `video-kernel` (pure) publié → `capsule` (adapter+tasks)
+   publié → `runner` adopté (`buildSrc` vidé). Chaque maillon : CI verte + tag.
+. **D5 — Tests migrés avec le code** (unit/BDD/FT), iso-comportement (le dogfooding
+   TikTok mocké S-058 reste la preuve fonctionnelle).
+. **D6 — Le `CampaignBundle` reste dans capsule** (déjà `capsule.viral`) : ni en N1
+   ni dans le runner.
+
+== US découpées (~14 pts)
+
+[cols="1,4,1"]
+|===
+| US | Contenu | Pts
+| US-0 | Cadrage (ce document) | ✅
+| US-1 | `video-kernel` : `TikTokPublishCommand` + `TikTokCredentials(+Loader)` + modèle publication ; tests ; release | 4
+| US-2 | `capsule.distribution` : `TikTokPublisher` (adapter) + `CampaignCalendar`/`CampaignAnalytics` + 3 tâches ; `MockHttpTransport` test ; BDD/FT ; release | 5
+| US-3 | `runner` : suppression `buildSrc/runner.distribution`, câblage des tâches capsule (délégation), `test`/`check` verts | 3
+| US-4 | Dogfooding mocké (ex-S-058) + nettoyage `buildSrc` | 2
+|===
+
+== Risques
+
+* **R1 — pureté N1** : `TikTokPublisher` (HTTP) ne doit **pas** aller dans le
+  noyau ; il reste N2 (comme le publisher YouTube de capsule).
+* **R2 — couplage campagne** : `CampaignCalendar`/`CampaignAnalytics` restent N2
+  car adossés à `CampaignBundle`.
+* **R3 — ordre DAG** : N1 → N2 → N3 ; ne jamais publier capsule avant video-kernel.
+* **R4 — régression tâche runner** : les noms de tâches (`publishCampaignToTikTok`,
+  `planCampaignCalendar`, `aggregateCampaignAnalytics`) doivent rester invocables
+  depuis le runner (délégation), sans casser `ci/run.sh`.
+
+== Options écartées
+
+* **Tout déplacer dans `video-kernel`** : mettrait un adaptateur réseau
+  (`HttpClient`) et des `DefaultTask` Gradle dans une **lib pure N1** — interdit.
+* **Statu quo (rester dans le runner)** : viole la frontière N3 (« zéro logique
+  métier ») et pollue le consommateur terminal.
+* **Tout dans capsule** : perdrait la réutilisation N1 des pièces pures par
+  hyperframes/capsule (sœurs de YouTube), et dupliquerait la commande.

@@ -1,0 +1,44 @@
+= Rapport de session 065 — Cadrage GBL-002-DIST-EXTRACT (sortir la distribution du runner)
+:session: 065
+:date: 2026-12-15
+:statut: CLOSE
+:epic: GBL-002 (distribution) — cadrage d'extraction cross-borough
+
+== Mission
+
+Constat pilote : `runner-gradle/buildSrc` héberge `runner.distribution` (GBL-002,
+apparu S-058) — de la **logique métier vidéo** dans un borough N3 (« zéro logique
+métier »). Cadrer sa sortie vers ses propriétaires.
+
+== Audit (10 fichiers)
+
+* **Purs** → `video-kernel` (N1) : `TikTokPublishCommand`, `TikTokCredentials(+)`,
+  modèle `TikTokPublication`/`Result` (sœurs de `YouTubePublishCommand`, et
+  importent **déjà** `video.kernel.publish.*`).
+* **Réseau / Gradle / campagne** → `capsule` (N2) : `TikTokPublisher` (HttpClient),
+  `CampaignCalendar`, `CampaignAnalytics`, `PublishCampaignToTikTokTask`,
+  `PlanCampaignCalendarTask`, `AggregateCampaignAnalyticsTask` (lisent le
+  `CampaignBundle` de capsule).
+* `MockHttpTransport` → tests capsule.
+
+== Décisions (D1→D6)
+
+Pièces pures → `video-kernel` ; adapter+tâches+campagne → `capsule.distribution`
+(N2) ; runner = câblage `-P` seul (`buildSrc` vidé) ; ordre DAG N1→N2→N3 ;
+`CampaignBundle` reste capsule.
+
+== Livrable
+
+`.agents/CADRAGE_EPIC_GBL_002_DIST_EXTRACT.adoc` (audit, D1→D6, 5 US ~14 pts,
+risques, options écartées). **Aucun code modifié** (gouvernance).
+
+== Prochaine session
+
+**US-1** : `video-kernel` — `TikTokPublishCommand` + `TikTokCredentials` + modèle
+publication (pièces pures) + tests + release. Puis US-2 (capsule), US-3 (runner),
+US-4 (dogfooding).
+
+== Note
+
+Ceci est **indépendant** de `CHE-SITE-DATA-ONLY` (SS-7) en cours côté cheroliv :
+SS-7-4 (pipeline d'apparence) reprend indépendamment.

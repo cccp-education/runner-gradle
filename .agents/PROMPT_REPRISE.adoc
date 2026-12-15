@@ -1,9 +1,9 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 65
+:session: 66
 :date: 2026-12-15
 :etat: ✅ S-064 — catalogues/BOM `0.0.221` (`bakery 0.0.78`) puis `0.0.222` (`bakery 0.0.79`, harnais golden) ; CI vertes `49495245915`/`49505573009`
 :epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution)
-:epic_suivant: SS-8c talaria `pos` ; `deploy-talaria.yml` sans CC/IP ; GBL-002-4 upload réel (credentials pilote).
+:epic_suivant: GBL-002-DIST-EXTRACT US-1 (video-kernel : TikTok pure) ; SS-8c talaria ; GBL-002-4 upload réel (credentials pilote).
 
 == Session 063/064 — catalogues `0.0.221`/`0.0.222` (2026-12-15)
 
@@ -11,6 +11,12 @@
 * `0.0.222` (`bakery 0.0.79`, harnais golden) : commit `f3fa37b`, CI verte `49505573009`.
 * Preuve : `captureBakedStructure` (10 208 pages) + `compareBakedSite` identique.
 * Rapport `.agents/sessions/063-064-alignements-catalogues-0.0.221-0.0.222.adoc`.
+
+== Session 065 — cadrage GBL-002-DIST-EXTRACT (2026-12-15)
+
+* Le `buildSrc` du runner héberge `runner.distribution` (GBL-002, S-058) = logique métier vidéo en N3.
+* Cadrage : pièces pures → `video-kernel` (N1) ; adapter + calendrier/analytics + tâches → `capsule.distribution` (N2) ; runner = câblage seul. 5 US ~14 pts.
+* Doc `.agents/CADRAGE_EPIC_GBL_002_DIST_EXTRACT.adoc`. Aucun code modifié.
 
 == Session 062 — alignement catalogue `0.0.220` (2026-12-15)
 
