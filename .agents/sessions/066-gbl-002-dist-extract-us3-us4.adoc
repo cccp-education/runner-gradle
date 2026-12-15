@@ -49,3 +49,11 @@ sérialisé) → corrigé en `capsule 0.0.26` (seam paresseux), puis re-prouvé.
 == Commits
 
 * `6a7169c` — suppression distribution + délégation capsule + re-pin `0.0.226`.
+
+== Addendum (question pilote) — `buildSrc` entièrement supprimé
+
+Le sous-agent avait **conservé** `buildSrc/` (réduit à `build.gradle.kts` + `settings.gradle.kts`, zéro `src/`) au motif que `ci/run.sh` lançait `./gradlew -p buildSrc test` — dépendance **circulaire** (buildSrc gardé parce que le script le lance, script qui le lance parce que buildSrc existe). Aucun code métier, aucun test, aucun import. Sur question pilote, supprimé :
+* `rm -rf buildSrc/` (le dossier entier).
+* `ci/run.sh` : step `./gradlew -p buildSrc test` retiré (le job `test` ne lance plus que `./gradlew build`).
+* `./gradlew help` VERT sans `buildSrc` ; CI `Test` **verte** `49534801591`.
+* Aucun workflow CI ne référençait `buildSrc`. Commit `ab2d686`.

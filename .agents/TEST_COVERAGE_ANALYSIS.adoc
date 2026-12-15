@@ -47,3 +47,5 @@ Aucun test (N3 sans source ni suite). Preuves : `buildEnvironment` résout
 `workspace-bom:0.0.146` ; CI `Test` `46729788700` verte.
 
 _Session 066_ : **GBL-002-DIST-EXTRACT US-3/US-4** — les tests de `buildSrc/runner.distribution` (8) sont **migrés** vers capsule (N2) ; le runner ne porte plus de tests métier. CI `49529699869` verte.
+
+_Addendum S-066_ : `buildSrc` **entièrement supprimé** (dossier vide d'échafaudage) ; plus aucune suite `buildSrc`. Le job `test` (`ci/run.sh`) ne lance que `./gradlew build`. CI `49534801591` verte.

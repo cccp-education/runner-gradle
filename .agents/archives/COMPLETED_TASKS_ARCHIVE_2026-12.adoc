@@ -108,3 +108,4 @@
 
 * `buildSrc/runner.distribution` supprimé (10 sources + 8 tests) ; `alias(ws.plugins.capsule)` ; tâches `publishCampaignToTikTok`/`planCampaignCalendar`/`aggregateCampaignAnalytics` fournies par capsule ; `ci/run.sh` intact.
 * Catalogue/BOM `0.0.226` ; CI verte `49529699869`. Rapport `.agents/sessions/066-gbl-002-dist-extract-us3-us4.adoc`.
+* _Addendum_ : `buildSrc` **entièrement supprimé** (échafaudage vide) + step `./gradlew -p buildSrc test` retiré de `ci/run.sh` ; `./gradlew help` VERT ; CI `49534801591` (commit `ab2d686`).

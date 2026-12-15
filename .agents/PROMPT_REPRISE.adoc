@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Runner Gradle (Session 066 TERMINÉE → 067)
 :session: 67
 :date: 2026-12-15
-:etat: ✅ S-066 — GBL-002-DIST-EXTRACT US-3/US-4 : `buildSrc/runner.distribution` supprime, delegation aux taches capsule (`0.0.26`), dogfooding mocke ; catalogue/BOM `0.0.226` ; CI `Test` verte `49529699869`.
+:etat: ✅ S-066 + addendum — GBL-002-DIST-EXTRACT US-3/US-4 : `buildSrc` **entièrement supprimé** (dossier) + step `ci/run.sh` retiré, délégation aux tâches capsule (`0.0.26`) ; catalogue/BOM `0.0.226` ; CI `49534801591` verte.
 :epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution, possedee N1/N2)
 :epic_suivant: SS-8c talaria ; GBL-002-4 upload TikTok reel (credentials pilote) ; suivre les prochains catalogues/BOM.
 

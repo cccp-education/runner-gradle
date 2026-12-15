@@ -360,4 +360,6 @@ le runner applique le plugin capsule (`alias(ws.plugins.capsule)`) et délègue 
 de logique ; `ci/run.sh` intact. Dogfooding mocké du funnel depuis le runner
 (artefact capsule `0.0.26`) : PUBLISHED mock, 1 slot + 1 skip, analytics 1/1.
 Catalogue/BOM `0.0.226`. **CI `Test` verte `49529699869`** (commit `6a7169c`).
+
+_Addendum_ : `buildSrc` **entièrement supprimé** (le dossier n'était plus qu'un échafaudage vide, gardé par dépendance circulaire avec `ci/run.sh`) ; step `./gradlew -p buildSrc test` retiré de `ci/run.sh` ; `./gradlew help` VERT sans buildSrc ; **CI `49534801591` verte** (commit `ab2d686`).
 Rapport `.agents/sessions/066-gbl-002-dist-extract-us3-us4.adoc`.
