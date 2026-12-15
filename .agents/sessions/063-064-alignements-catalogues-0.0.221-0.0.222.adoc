@@ -1,0 +1,13 @@
+= Rapport de sessions 063/064 — alignements catalogues `0.0.221` (bakery `0.0.78`) et `0.0.222` (bakery `0.0.79`)
+:session: 063-064
+:date: 2026-12-15
+:statut: CLOSE
+:epic: BKY-SITE-STRUCTURES SS-7-2
+
+== Livré
+
+* **S-063** — catalogue/BOM `0.0.221` ; commit `cffca86` ; CI verte `49495245915`.
+* **S-064** — catalogue/BOM `0.0.222` ; commit `f3fa37b` ; CI verte `49505573009`.
+  Expose le harnais golden (`bakery 0.0.79`).
+* Preuve runner : `captureBakedStructure` (bake cheroliv 10 208 pages) +
+  `compareBakedSite` **identique au golden**.
