@@ -1,0 +1,23 @@
+= Session 067 — runner N3 : alignement catalogue `0.0.227` puis `0.0.228`
+:session: 067
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — alignement consommateur N3 (SS-7-4 bakery)
+
+== Livré
+
+* `settings.gradle.kts` (canal central) : `workspace-catalog` `0.0.222 →
+  0.0.227 → 0.0.228` (bakery `0.0.80 → 0.0.81 → 0.0.82`), au fil des releases
+  consommateur SS-7-4 (pipeline d'apparence bakery).
+* Commits `67cddaa` (`0.0.227`/bakery `0.0.81`) et `cbfee32` (`0.0.228`/bakery
+  `0.0.82`) ; CI `Test` verte (`49539663774` pour `0.0.227`).
+
+== Note
+
+Alignement **mécanique** de catalogue (aucune logique métier). Le runner est
+piloté en parallèle par la session `GBL-002-DIST-EXTRACT` (S-066 / buildSrc
+retiré) ; ce rapport ne touche ni `PROMPT_REPRISE` ni l'INDEX concurrents.
+
+== Suite
+
+Aucune action runner spécifique ; suivre les prochains catalogues bakery.
