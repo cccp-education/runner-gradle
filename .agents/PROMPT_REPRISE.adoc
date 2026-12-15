@@ -1,9 +1,16 @@
-= PROMPT_REPRISE — runner-gradle
-:session: 66
+= PROMPT_REPRISE — Runner Gradle (Session 066 TERMINÉE → 067)
+:session: 67
 :date: 2026-12-15
-:etat: ✅ S-064 — catalogues/BOM `0.0.221` (`bakery 0.0.78`) puis `0.0.222` (`bakery 0.0.79`, harnais golden) ; CI vertes `49495245915`/`49505573009`
-:epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution)
-:epic_suivant: GBL-002-DIST-EXTRACT US-1 (video-kernel : TikTok pure) ; SS-8c talaria ; GBL-002-4 upload réel (credentials pilote).
+:etat: ✅ S-066 — GBL-002-DIST-EXTRACT US-3/US-4 : `buildSrc/runner.distribution` supprime, delegation aux taches capsule (`0.0.26`), dogfooding mocke ; catalogue/BOM `0.0.226` ; CI `Test` verte `49529699869`.
+:epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution, possedee N1/N2)
+:epic_suivant: SS-8c talaria ; GBL-002-4 upload TikTok reel (credentials pilote) ; suivre les prochains catalogues/BOM.
+
+== Session 066 — GBL-002-DIST-EXTRACT US-3/US-4 (2026-12-15)
+
+* `buildSrc/src/main/kotlin/runner/distribution/` (10 fichiers + 8 tests) supprime ; `buildSrc` sans logique ; `ci/run.sh` intact.
+* Runner : `alias(ws.plugins.capsule)` ; taches `publishCampaignToTikTok`/`planCampaignCalendar`/`aggregateCampaignAnalytics` fournies par `capsule.distribution` (noms et `-P` conserves).
+* Dogfooding mocke depuis le runner (capsule `0.0.26`) ; catalogue/BOM `0.0.226` ; CI `Test` verte `49529699869` (commit `6a7169c`).
+* Rapport `.agents/sessions/066-gbl-002-dist-extract-us3-us4.adoc`.
 
 == Session 063/064 — catalogues `0.0.221`/`0.0.222` (2026-12-15)
 

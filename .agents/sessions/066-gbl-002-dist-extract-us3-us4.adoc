@@ -1,0 +1,51 @@
+= Session 066 — GBL-002-DIST-EXTRACT US-3/US-4 : runner N3 sans métier
+:session: 066
+:date: 2026-12-15
+:borough: runner
+:epic: GBL-002-DIST-EXTRACT (US-3, US-4)
+:statut: TERMINÉE
+
+== Mission
+
+Le runner est N3 (« zéro logique métier »). Son `buildSrc/src/main/kotlin/runner/
+distribution/` hébergeait 10 fichiers de distribution (GBL-002, S-058). US-1 et
+US-2 ont déplacé le code vers ses propriétaires (`video-kernel` N1,
+`capsule` N2). US-3 supprime la copie runner et câble la délégation ; US-4
+dogfoode le funnel en mode mock et nettoie `buildSrc`.
+
+== US-3 — suppression + délégation
+
+* `buildSrc/src/main/kotlin/runner/distribution/` **supprimé** (10 fichiers) et
+  ses 8 tests. `buildSrc/build.gradle.kts` réduit au squelette Kotlin (aucune
+  logique) ; `ci/run.sh` **inchangé** (le `-p buildSrc test` reste un NO-SOURCE
+  vert).
+* `build.gradle.kts` : le runner applique désormais le plugin capsule
+  (`alias(ws.plugins.capsule)`) ; les 3 tâches (`publishCampaignToTikTok`,
+  `planCampaignCalendar`, `aggregateCampaignAnalytics`) sont enregistrées par
+  `capsule.distribution`, avec leurs noms et propriétés `-P` **identiques**
+  (`publishTikTok`, `tiktokMock`, `tiktokManifest`, `calendarManifest`,
+  `calendarPublished`, `analyticsReports`, …).
+* Catalogue/BOM re-pin `0.0.226` (capsule `0.0.26`, video-kernel `0.11.2`).
+
+== US-4 — dogfooding mocké (zéro réseau)
+
+Funnel complet exécuté **depuis le runner**, artefact capsule `0.0.26` publié :
+
+----
+publishCampaignToTikTok   → MOCK, PUBLISHED mock-1 (report mock=true)
+planCampaignCalendar      → slot en + skip TIKTOK|fr|clip.mp4
+aggregateCampaignAnalytics→ 1 publication, 1 published, 0 degraded, 0 failed
+----
+
+Le premier passage a révélé un défaut **configuration-cache** du N2 (HttpClient
+sérialisé) → corrigé en `capsule 0.0.26` (seam paresseux), puis re-prouvé.
+
+== Preuves
+
+* `./gradlew build -PsiteName=ci` VERT ; `tasks --all` expose les 3 noms.
+* **CI `Test` verte `49529699869`** (commit `6a7169c`, Build & Test 1m50s).
+* `buildSrc` ne contient plus aucune logique métier.
+
+== Commits
+
+* `6a7169c` — suppression distribution + délégation capsule + re-pin `0.0.226`.

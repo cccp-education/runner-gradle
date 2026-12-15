@@ -350,3 +350,14 @@ Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres align
 [2026-12-15] Session 063/064 — **catalogues `0.0.221`/`0.0.222`** : `0.0.221` (`bakery 0.0.78`, commit `cffca86`, CI `49495245915`) ; `0.0.222` (`bakery 0.0.79`, harnais golden, commit `f3fa37b`, CI `49505573009`). Preuve : `captureBakedStructure` (10 208 pages) + `compareBakedSite` identique. Rapport `.agents/sessions/063-064-alignements-catalogues-0.0.221-0.0.222.adoc`.
 
 [2026-12-15] Session 065 — **Cadrage GBL-002-DIST-EXTRACT** : le `buildSrc` du runner héberge `runner.distribution` (GBL-002, S-058) = logique métier vidéo en N3. Audit des 10 fichiers (purs → `video-kernel` N1 ; adapter/calendrier/analytics + tâches → `capsule.distribution` N2 ; runner = câblage seul) ; D1→D6 ; 5 US ~14 pts. Doc `.agents/CADRAGE_EPIC_GBL_002_DIST_EXTRACT.adoc`. Rapport `.agents/sessions/065-cadrage-gbl-002-dist-extract.adoc`.
+
+== Session 066 — GBL-002-DIST-EXTRACT US-3/US-4 : runner N3 sans métier (2026-12-15)
+
+`buildSrc/src/main/kotlin/runner/distribution/` (10 fichiers + 8 tests) supprimé ;
+le runner applique le plugin capsule (`alias(ws.plugins.capsule)`) et délègue les
+3 tâches `publishCampaignToTikTok`/`planCampaignCalendar`/
+`aggregateCampaignAnalytics` (noms et `-P` conservés). `buildSrc` ne porte plus
+de logique ; `ci/run.sh` intact. Dogfooding mocké du funnel depuis le runner
+(artefact capsule `0.0.26`) : PUBLISHED mock, 1 slot + 1 skip, analytics 1/1.
+Catalogue/BOM `0.0.226`. **CI `Test` verte `49529699869`** (commit `6a7169c`).
+Rapport `.agents/sessions/066-gbl-002-dist-extract-us3-us4.adoc`.

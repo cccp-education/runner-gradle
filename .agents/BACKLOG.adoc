@@ -12,7 +12,7 @@ _Antérieure : 2026-12-01 (S-043 — adoption `bakery-plugin 0.0.42` via `worksp
 _Dernière mise à jour : 2026-11-13 (S-039 — CNV-17 JitPack canal unique : catalogue `ws`/plateforme `0.0.136`, shims `conventions-plugin:0.0.17` + `bakery-plugin:0.0.38`. Consommateur terminal, aucune publication.)_
 _Antérieure : 2026-11-10 (S-038 — shim JitPack `education.cccp.bakery` → `bakery-plugin 0.0.38`, BKY-CI-MIRROR / `pushCiMirror`.)_
 
-== 🟡 EPIC GBL-002-DIST-EXTRACT — sortir la distribution du runner (cadré S-065)
+== ✅ EPIC GBL-002-DIST-EXTRACT — sortir la distribution du runner (TERMINÉ S-215/S-238/S-066)
 
 Doc : `.agents/CADRAGE_EPIC_GBL_002_DIST_EXTRACT.adoc`. Le `buildSrc` du runner
 héberge `runner.distribution` (GBL-002) = logique métier vidéo en **N3** (violation).
@@ -23,10 +23,10 @@ analytics + 3 tâches** → `capsule.distribution` (N2) ; runner = câblage `-P`
 |===
 | US | Contenu | Pts | Statut
 | US-0 | Cadrage (audit 10 fichiers, D1→D6) | 1 | ✅ S-065
-| US-1 | `video-kernel` : `TikTokPublishCommand` + `TikTokCredentials(+)` + modèle publication (purs) + tests ; release | 4 | 🟡 À FAIRE
-| US-2 | `capsule.distribution` : `TikTokPublisher` (adapter) + `CampaignCalendar`/`CampaignAnalytics` + 3 tâches + `MockHttpTransport` test ; release | 5 | 🟡 À FAIRE
-| US-3 | `runner` : suppression `buildSrc/runner.distribution`, câblage des tâches capsule | 3 | 🟡 À FAIRE
-| US-4 | Dogfooding mocké (ex-S-058) + nettoyage `buildSrc` | 2 | 🟡 À FAIRE
+| US-1 | `video-kernel` : `TikTokPublishCommand` + `TikTokCredentials(+)` + modèle publication (purs) + tests ; release | 4 | ✅ S-215 (video-kernel 0.11.2) |
+| US-2 | `capsule.distribution` : `TikTokPublisher` (adapter) + `CampaignCalendar`/`CampaignAnalytics` + 3 tâches + `MockHttpTransport` ; release | 5 | ✅ S-238 (capsule 0.0.26) |
+| US-3 | `runner` : suppression `buildSrc/runner.distribution`, câblage des tâches capsule | 3 | ✅ S-066 |
+| US-4 | Dogfooding mocké (ex-S-058) + nettoyage `buildSrc` | 2 | ✅ S-066 |
 |===
 
 == 🟡 EPIC GBL-002 — Distribution du contenu (N3)
