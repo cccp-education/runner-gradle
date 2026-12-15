@@ -103,3 +103,8 @@
 * `buildSrc/runner.distribution` (GBL-002, S-058) = logique métier vidéo en N3 (violation).
 * Pièces pures → `video-kernel` (N1) ; adapter + calendrier/analytics + tâches → `capsule.distribution` (N2) ; runner = câblage seul. 5 US ~14 pts.
 * Doc `.agents/CADRAGE_EPIC_GBL_002_DIST_EXTRACT.adoc` ; aucun code modifié.
+
+== Session 066 — 2026-12-15 — GBL-002-DIST-EXTRACT US-3/US-4
+
+* `buildSrc/runner.distribution` supprimé (10 sources + 8 tests) ; `alias(ws.plugins.capsule)` ; tâches `publishCampaignToTikTok`/`planCampaignCalendar`/`aggregateCampaignAnalytics` fournies par capsule ; `ci/run.sh` intact.
+* Catalogue/BOM `0.0.226` ; CI verte `49529699869`. Rapport `.agents/sessions/066-gbl-002-dist-extract-us3-us4.adoc`.
