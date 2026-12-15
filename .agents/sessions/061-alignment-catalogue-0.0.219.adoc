@@ -1,0 +1,17 @@
+= Rapport de session 061 — alignement catalogue/BOM `0.0.219`
+:session: 061
+:date: 2026-12-15
+:statut: CLOSE
+:epic: CHE-DEPLOY-MINCE (release consommateur)
+
+== Livré
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.218 → 0.0.219`.
+* `build.gradle.kts` : `force(workspace-bom:0.0.219)`.
+* `help` VERT ; commit `1997355`.
+* Le catalogue `0.0.219` expose `bakery-plugin 0.0.76` (domaine `bakery.i18n.deploy`).
+
+== Suite
+
+Aucune tâche runner nouvelle (le déploiement est vérifié côté site via
+`DeploymentContract`) ; prochains catalogues au fil des releases.

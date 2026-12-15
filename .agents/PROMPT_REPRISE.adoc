@@ -1,9 +1,17 @@
 = PROMPT_REPRISE — runner-gradle
-:session: 61
+:session: 62
 :date: 2026-12-15
-:etat: ✅ S-060 — catalogue/BOM `0.0.218` (`bakery-plugin 0.0.75`) ; expose la tâche `reportConvergence` ; CI verte `49452232214`.
-:epic_actif: BKY-SITE-STRUCTURES (US-9g partie 3) + GBL-002 (distribution)
+:etat: ✅ S-061 — catalogue/BOM `0.0.219` (`bakery-plugin 0.0.76`, domaine `bakery.i18n.deploy`) ; commit `1997355`.
+:epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution)
 :epic_suivant: SS-8c talaria `pos` ; `deploy-talaria.yml` sans CC/IP ; GBL-002-4 upload réel (credentials pilote).
+
+== Session 061 — alignement catalogue `0.0.219` (2026-12-15)
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.218 → 0.0.219` ;
+  `build.gradle.kts` : `force(workspace-bom:0.0.219)`.
+* `help` VERT ; commit `1997355` ; expose `bakery-plugin 0.0.76` (`bakery.i18n.deploy`).
+* Aucune tâche runner nouvelle (déploiement vérifié côté site via `DeploymentContract`).
+* Rapport `.agents/sessions/061-alignment-catalogue-0.0.219.adoc`.
 
 == Session 060 — alignement catalogue `0.0.218` (2026-12-15)
 
