@@ -97,3 +97,9 @@
   `Test` `47166558395` verte.
 * Cadrage `RUN-BKY-051` (adoption bakery `0.0.51` + catalogue `0.0.159`).
 * Rapport `.agents/sessions/046-adoption-catalog-0.0.158.adoc`.
+
+== Session 065 — 2026-12-15 — Cadrage GBL-002-DIST-EXTRACT
+
+* `buildSrc/runner.distribution` (GBL-002, S-058) = logique métier vidéo en N3 (violation).
+* Pièces pures → `video-kernel` (N1) ; adapter + calendrier/analytics + tâches → `capsule.distribution` (N2) ; runner = câblage seul. 5 US ~14 pts.
+* Doc `.agents/CADRAGE_EPIC_GBL_002_DIST_EXTRACT.adoc` ; aucun code modifié.
