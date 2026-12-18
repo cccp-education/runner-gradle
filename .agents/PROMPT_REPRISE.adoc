@@ -135,3 +135,7 @@
 
 * Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
 * Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+
+== Cloture session — catalogue 0.0.249 (2026-12-18)
+* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `acbed0e`), CI verte. Surface consommateur modifiee ? oui (build pin).
+* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).

@@ -1,0 +1,15 @@
+= Session 069 — Re-pin catalogue 0.0.249
+:session: 69
+:borough: New Jersey — runner-gradle
+:date: 2026-12-18
+
+== Mission
+Activer la vague 0.0.249 (codebase 0.0.19 + capsule 0.0.28) chez le consommateur runner.
+
+== Correctif
+* `settings.gradle.kts` catalogue `0.0.248 → 0.0.249` ; `build.gradle.kts` force BOM `0.0.248 → 0.0.249` (commit `acbed0e`).
+* `./gradlew help` VERT (pas de source Kotlin).
+
+== Vérifications
+* CI `test.yml` verte. Zéro test local, zéro publication.
+* Prochaine session : vague de release des plugins stdlib.
