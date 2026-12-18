@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — runner-gradle (résumé)
-:session: 060
+:session: 070
 :date: 2026-12-11
 :etat: ✅ S-058 — **GBL-002** : -1 TikTok, -2 calendrier, -3 analytics ✅ ; -4 dogfooding 🟡 local (asset réel, upload distant = pilote). 29 tests buildSrc ; `ci/run.sh test` les exécute.
 
@@ -16,3 +16,8 @@ N3 (TikTok/calendrier/analytics). Aucune publication (N3).
 == Rappels
 
 * `foundry/public` : `Test` GitHub Actions, pas de tests locaux.
+
+== Clôture S-070 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; help VERT.
+Rapport : `.agents/sessions/070-catalog-0.0.250.adoc`.

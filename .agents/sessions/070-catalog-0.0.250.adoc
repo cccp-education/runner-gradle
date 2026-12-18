@@ -1,0 +1,14 @@
+= Session 070 — Re-pin catalogue 0.0.250
+:session: 070
+:borough: New Jersey — runner-gradle
+:date: 2026-12-18
+
+== Mission
+Adopter le catalogue/BOM `0.0.250` (vague stdlib issue #5).
+
+== Livré
+* `settings.gradle.kts` : `workspace-catalog 0.0.249 → 0.0.250`.
+* `build.gradle.kts` : `force("education.cccp:workspace-bom:0.0.250")`.
+
+== Preuves
+* `./gradlew help` VERT (consommateur sans source Kotlin).

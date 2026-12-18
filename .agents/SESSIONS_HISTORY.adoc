@@ -1,5 +1,11 @@
 = Sessions History — Runner
+
 :toc:
+
+== Session 070 — 2026-12-18
+
+Titre:: Re-pin catalogue 0.0.250
+Catalogue/BOM 0.0.250 adoptés ; help VERT.
 
 |===
 | Session | Date | Type | EPIC(s) | Score

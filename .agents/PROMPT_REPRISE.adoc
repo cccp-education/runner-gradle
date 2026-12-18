@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Runner Gradle (Session 066 TERMINÉE → 067)
-:session: 67
+:session: 070
 :date: 2026-12-15
 :etat: ✅ S-066 + addendum — GBL-002-DIST-EXTRACT US-3/US-4 : `buildSrc` **entièrement supprimé** (dossier) + step `ci/run.sh` retiré, délégation aux tâches capsule (`0.0.26`) ; catalogue/BOM `0.0.226` ; CI `49534801591` verte.
 :epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution, possedee N1/N2)
@@ -139,3 +139,8 @@
 == Cloture session — catalogue 0.0.249 (2026-12-18)
 * Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `acbed0e`), CI verte. Surface consommateur modifiee ? oui (build pin).
 * Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
+
+== Clôture S-070 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; help VERT.
+Rapport : `.agents/sessions/070-catalog-0.0.250.adoc`.
