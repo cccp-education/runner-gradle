@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — runner-gradle (résumé)
-:session: 070
-:date: 2026-12-11
-:etat: ✅ S-058 — **GBL-002** : -1 TikTok, -2 calendrier, -3 analytics ✅ ; -4 dogfooding 🟡 local (asset réel, upload distant = pilote). 29 tests buildSrc ; `ci/run.sh test` les exécute.
+:session: 071
+:date: 2026-12-19
+:etat: ✅ S-071 — catalogue/BOM `0.0.251` (bakery `0.0.85`) ; configuration VERTE. Voir `.agents/PROMPT_REPRISE.adoc`.
 
 La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 060).
 

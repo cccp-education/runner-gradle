@@ -1,0 +1,21 @@
+= Session 071 — Re-pin catalogue/BOM 0.0.251
+
+:date: 2026-12-19
+:statut: ✅ TERMINÉ (consommateur N3, aucune publication)
+
+== Mission
+
+Suivre le train `0.0.251` (bakery `0.0.85`) et re-pinner le consommateur runner.
+
+== Livré
+
+* `settings.gradle.kts` : catalogue `education.cccp:workspace-catalog:0.0.250 → 0.0.251`.
+* `build.gradle.kts` : force `education.cccp:workspace-bom:0.0.250 → 0.0.251`.
+* Configuration `./gradlew help` VERTE.
+* Commit `756be9a` poussé.
+
+== Notes
+
+* Seul le canal `central` est re-pinné (JitPack désactivé, pin legacy inchangé).
+* Aucune publication (N3 consommateur terminal) ; prochain delta bakery `0.0.86`
+  quand la surface change.

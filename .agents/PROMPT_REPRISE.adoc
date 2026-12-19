@@ -1,9 +1,9 @@
 = PROMPT_REPRISE — Runner Gradle (Session 066 TERMINÉE → 067)
-:session: 070
-:date: 2026-12-15
-:etat: ✅ S-066 + addendum — GBL-002-DIST-EXTRACT US-3/US-4 : `buildSrc` **entièrement supprimé** (dossier) + step `ci/run.sh` retiré, délégation aux tâches capsule (`0.0.26`) ; catalogue/BOM `0.0.226` ; CI `49534801591` verte.
+:session: 071
+:date: 2026-12-19
+:etat: ✅ S-071 — catalogue/BOM `0.0.251` (train bakery `0.0.85`) adoptés ; `help` VERT. Aucune publication (N3).
 :epic_actif: BKY-SITE-STRUCTURES (SS-7) + GBL-002 (distribution, possedee N1/N2)
-:epic_suivant: SS-8c talaria ; GBL-002-4 upload TikTok reel (credentials pilote) ; suivre les prochains catalogues/BOM.
+:epic_suivant: prochain delta bakery 0.0.86 ; GBL-002-4 upload TikTok (credentials pilote).
 
 == Session 066 — GBL-002-DIST-EXTRACT US-3/US-4 (2026-12-15)
 

@@ -369,3 +369,5 @@ Catalogue/BOM `0.0.226`. **CI `Test` verte `49529699869`** (commit `6a7169c`).
 
 _Addendum_ : `buildSrc` **entièrement supprimé** (le dossier n'était plus qu'un échafaudage vide, gardé par dépendance circulaire avec `ci/run.sh`) ; step `./gradlew -p buildSrc test` retiré de `ci/run.sh` ; `./gradlew help` VERT sans buildSrc ; **CI `49534801591` verte** (commit `ab2d686`).
 Rapport `.agents/sessions/066-gbl-002-dist-extract-us3-us4.adoc`.
+
+[2026-12-19] Session 071 — **Re-pin catalogue/BOM 0.0.251** : `ws` catalogue `0.0.250 → 0.0.251`, force BOM `0.0.250 → 0.0.251` (train bakery `0.0.85`) ; `help` VERT ; commit `756be9a`. Aucune publication. Rapport `.agents/sessions/071-catalog-0.0.251.adoc`.
