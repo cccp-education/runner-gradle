@@ -176,3 +176,21 @@ bakery, plantuml) et refuse un déploiement non prouvé.
 * Consommateur terminal N3 : aucune publication. CI `Test` verte sur les
   4 commits. **✅ TERMINÉ (S-042)**.
 * Rapport : `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`
+
+== 🟡 RUN-SLD-1 — Orchestration N3 slider → document + livraison multi-cible (GBL-035) — 2026-12-22
+
+*Origine* : cadrage `slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
+(S-103, GBL-035). Runner reste consommateur terminal N3 : aucune logique métier.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| RUN-SLD-1
+| Orchestration N3 `slider` (deck) → `document` (handout `DOC-SLD-1`) +
+  livraison multi-cible Pages/Netlify (digest/économie d'encre, zéro logique
+  métier dans le runner) ; parité de tâches et preuve consommateur
+| 2
+| 🟡 IMPLÉMENTÉ S-072 — `alias(ws.plugins.document)` + tâche `publishDeckHandout` (`-Pdeck.source`, `-Pdeck.format=pdf|html`, `-Pdeck.targets=pages,netlify`) → `convertDocumentToPdf`/`convertDocumentToHtml` + `publishSite`/`publishSiteNetlify` ; aucune logique métier ; `help` + `--dry-run` VERTS, preuve CI à pousser
+
+|===

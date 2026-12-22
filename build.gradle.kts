@@ -36,6 +36,9 @@ plugins {
     // GBL-002-DIST-EXTRACT (S-065) — capsule owns the distribution tasks (publishCampaignToTikTok,
     // planCampaignCalendar, aggregateCampaignAnalytics); the runner only applies the plugin.
     alias(ws.plugins.capsule)
+    // RUN-SLD-1 (GBL-035) — document owns the trainer handout conversion; the runner only
+    // wires the deck source and the aggregate orchestration task below.
+    alias(ws.plugins.document)
 }
 
 val siteName: String = project.findProperty("siteName") as String?
@@ -83,6 +86,38 @@ if ((project.findProperty("iaParseRepairEnabled") as String?)?.toBoolean() == tr
         ia {
             parseRepairEnabled = true
         }
+    }
+}
+
+// RUN-SLD-1 (GBL-035) — N3 orchestration: deck source → document handout, then optional
+// multi-target delivery (Pages / Netlify) through the bakery tasks. No business logic here:
+// document performs the conversion, bakery performs the deployment.
+val deckSourceProperty: String? = project.findProperty("deck.source") as String?
+if (deckSourceProperty != null) {
+    document {
+        source.set(layout.projectDirectory.file(deckSourceProperty))
+    }
+}
+val deckFormat: String = ((project.findProperty("deck.format") as String?) ?: "pdf").lowercase()
+val deckTargets: Set<String> =
+    ((project.findProperty("deck.targets") as String?) ?: "")
+        .split(",")
+        .map { it.trim().lowercase() }
+        .filter { it.isNotEmpty() }
+        .toSet()
+
+tasks.register("publishDeckHandout") {
+    group = "deck"
+    description =
+        "RUN-SLD-1 — orchestre le handout de deck (document: convertDocumentToPdf|Html) " +
+            "et la livraison multi-cible optionnelle (Pages/Netlify via bakery). " +
+            "Propriétés : -Pdeck.source=<adoc>, -Pdeck.format=pdf|html, -Pdeck.targets=pages,netlify."
+    dependsOn(if (deckFormat == "html") "convertDocumentToHtml" else "convertDocumentToPdf")
+    if ("pages" in deckTargets) {
+        dependsOn(tasks.matching { it.name == "publishSite" })
+    }
+    if ("netlify" in deckTargets) {
+        dependsOn(tasks.matching { it.name == "publishSiteNetlify" })
     }
 }
 

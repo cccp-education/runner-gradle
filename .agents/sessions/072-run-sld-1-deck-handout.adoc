@@ -1,0 +1,54 @@
+= Session 072 — RUN-SLD-1 : publishDeckHandout
+:session: 072
+:date: 2026-12-22
+:borough: New Jersey — runner-gradle (N3)
+:type: orchestration (build script only)
+
+== Mission
+
+`RUN-SLD-1` (cadrage GBL-035 / slider S-103) : orchestration N3 deck → document
+(handout) + livraison multi-cible Pages/Netlify, sans logique métier dans le
+runner.
+
+== Livré
+
+* `build.gradle.kts` : ajout `alias(ws.plugins.document)` (document publié
+  0.0.47) et configuration `document { source.set(...) }` depuis
+  `-Pdeck.source=<adoc>`.
+* Tâche agrégée `publishDeckHandout` (groupe `deck`) :
+  * `-Pdeck.source=<adoc>` (chemin du deck source) ;
+  * `-Pdeck.format=pdf|html` (défaut `pdf`) → dépend de `convertDocumentToPdf`
+    ou `convertDocumentToHtml` (tâches document) ;
+  * `-Pdeck.targets=pages,netlify` (optionnel) → dépend de `publishSite`
+    (si `pages`) et `publishSiteNetlify` (si `netlify`) côté bakery.
+  * aucune logique métier : conversion chez document, déploiement chez bakery.
+  * le rendu du deck (`asciidoctorRevealJs`) reste en amont du runner (la
+    tâche consomme un `.adoc` déjà rendu/produit par slider).
+
+== Preuves locales (N3 sans tests)
+
+* `./gradlew help -PsiteName=ci` → BUILD SUCCESSFUL.
+* `./gradlew tasks --all -PsiteName=ci` : `publishDeckHandout` visible avec
+  `convertDocumentToPdf`/`convertDocumentToHtml`.
+* `./gradlew publishDeckHandout -PsiteName=ci -Pdeck.source=../slider-gradle/slides/misc/example-deck.adoc --dry-run`
+  → `:convertDocumentToPdf SKIPPED → :publishDeckHandout SKIPPED`.
+* Aucune publication ; zéro secret.
+
+== Limites / suite
+
+* `RUN-SLD-1` est `🟡 IMPLÉMENTÉ` : preuve CI à pousser (runner N3 n'a pas de
+  tests ; `ci/run.sh test` exécute `./gradlew test`).
+* Le branchement sur `exportDeckHandout` (document `0.0.48+`) remplacera
+  `convertDocumentToPdf`/`convertDocumentToHtml` dès la publication du nouveau
+  document ; le contrat de propriétés reste identique.
+* Le rendu slider doit précéder l'appel (`asciidoctorRevealJs` côté slider) ;
+  à câbler quand `ws.plugins.slider` sera déclaré dans le catalogue.
+
+== Fichiers touchés
+
+* `build.gradle.kts`
+* `.agents/BACKLOG.adoc`, `.agents/INDEX.adoc`,
+  `.agents/PROMPT_REPRISE.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/072-run-sld-1-deck-handout.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / RUN-SLD-1)

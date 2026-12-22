@@ -1,5 +1,9 @@
 = INDEX — Runner
 
+_Derniere mise a jour_ : 2026-12-22 — Session **072** — **`RUN-SLD-1` IMPLÉMENTÉ** (GBL-035) : `alias(ws.plugins.document)` + tâche agrégée `publishDeckHandout` (`-Pdeck.source`, `-Pdeck.format=pdf|html`, `-Pdeck.targets=pages,netlify`) → `convertDocumentToPdf`/`convertDocumentToHtml` (document), livraison optionnelle `publishSite`/`publishSiteNetlify` (bakery) ; aucune logique métier dans le runner ; `help` VERT + `--dry-run` prouve `convertDocumentToPdf → publishDeckHandout`. Rapport `.agents/sessions/072-run-sld-1-deck-handout.adoc`._
+
+_Derniere mise a jour_ : 2026-12-22 — **RUN-SLD-1 ajouté au backlog** (cadrage cross-borough GBL-035 / slider S-103) : orchestration N3 slider → document (handout) + livraison multi-cible Pages/Netlify ; aucun code, aucun test._
+
 :toc:
 
 
