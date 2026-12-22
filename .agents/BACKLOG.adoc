@@ -177,7 +177,7 @@ bakery, plantuml) et refuse un déploiement non prouvé.
   4 commits. **✅ TERMINÉ (S-042)**.
 * Rapport : `.agents/sessions/042-gbl-014-5-channel-rollout.adoc`
 
-== 🟡 RUN-SLD-1 — Orchestration N3 slider → document + livraison multi-cible (GBL-035) — 2026-12-22
+== ✅ RUN-SLD-1 — Orchestration N3 slider → document + livraison multi-cible (GBL-035) — TERMINÉ (S-072+073)
 
 *Origine* : cadrage `slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
 (S-103, GBL-035). Runner reste consommateur terminal N3 : aucune logique métier.
