@@ -1,4 +1,5 @@
 = INDEX — Runner
+_Derniere mise a jour_ : 2026-12-22 — Session **073** — **`RUN-SLD-1` TERMINÉ** + re-pin catalogue/BOM `0.0.257` ; CI verte ; rapport `.agents/sessions/073-cloture-run-sld-1-repin-0.0.257.adoc`._
 
 _Derniere mise a jour_ : 2026-12-22 — Session **072** — **`RUN-SLD-1` IMPLÉMENTÉ** (GBL-035) : `alias(ws.plugins.document)` + tâche agrégée `publishDeckHandout` (`-Pdeck.source`, `-Pdeck.format=pdf|html`, `-Pdeck.targets=pages,netlify`) → `convertDocumentToPdf`/`convertDocumentToHtml` (document), livraison optionnelle `publishSite`/`publishSiteNetlify` (bakery) ; aucune logique métier dans le runner ; `help` VERT + `--dry-run` prouve `convertDocumentToPdf → publishDeckHandout`. Rapport `.agents/sessions/072-run-sld-1-deck-handout.adoc`._
 

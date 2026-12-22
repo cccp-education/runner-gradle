@@ -1,4 +1,8 @@
 = PROMPT_REPRISE — Runner Gradle (Session 072 TERMINÉE → 073)
+== Session 073 — Clôture RUN-SLD-1 + re-pin 0.257 (2026-12-22)
+
+* CI verte, `RUN-SLD-1` TERMINÉ, train 0.0.257.
+
 :session: 073
 :date: 2026-12-22
 :etat: ✅ S-072 — **RUN-SLD-1 IMPLÉMENTÉ** (GBL-035) : `publishDeckHandout` orchestre document (handout) + bakery optionnel (Pages/Netlify) ; `help` + `--dry-run` VERTS ; preuve CI à pousser.

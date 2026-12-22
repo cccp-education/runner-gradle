@@ -122,3 +122,8 @@
 
 * `alias(ws.plugins.document)` + tâche `publishDeckHandout` (document + bakery optionnel).
 * Rapport `.agents/sessions/072-run-sld-1-deck-handout.adoc`.
+
+== Session 073 (2026-12-22) — Clôture RUN-SLD-1 + re-pin 0.257
+
+* CI verte, `RUN-SLD-1` clos, train 0.257.
+* Rapport `.agents/sessions/073-cloture-run-sld-1-repin-0.0.257.adoc`.

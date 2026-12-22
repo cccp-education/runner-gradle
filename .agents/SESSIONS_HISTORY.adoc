@@ -373,3 +373,5 @@ Rapport `.agents/sessions/066-gbl-002-dist-extract-us3-us4.adoc`.
 [2026-12-19] Session 071 — **Re-pin catalogue/BOM 0.0.251** : `ws` catalogue `0.0.250 → 0.0.251`, force BOM `0.0.250 → 0.0.251` (train bakery `0.0.85`) ; `help` VERT ; commit `756be9a`. Aucune publication. Rapport `.agents/sessions/071-catalog-0.0.251.adoc`.
 
 [2026-12-22] Session 072 — **RUN-SLD-1 implémenté** (GBL-035) : `alias(ws.plugins.document)` + tâche agrégée `publishDeckHandout` (`-Pdeck.source`, `-Pdeck.format=pdf|html`, `-Pdeck.targets=pages,netlify`) → `convertDocumentToPdf|Html` + `publishSite`/`publishSiteNetlify` (optionnel) ; aucune logique métier ; `help` VERT + `--dry-run` OK ; aucune publication. Rapport `.agents/sessions/072-run-sld-1-deck-handout.adoc`.
+
+[2026-12-22] Session 073 — **Clôture RUN-SLD-1 + re-pin 0.0.257** : CI verte sur `26d4721` ; `RUN-SLD-1` clos ; train 0.0.257. Rapport `.agents/sessions/073-cloture-run-sld-1-repin-0.0.257.adoc`.

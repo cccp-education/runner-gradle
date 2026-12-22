@@ -1,0 +1,11 @@
+= Session 073 — Clôture RUN-SLD-1 + re-pin 0.0.257
+:session: 073
+:date: 2026-12-22
+:borough: New Jersey — runner-gradle (N3)
+:type: clôture
+
+== Livré
+
+* CI `Test` verte sur `26d4721` (re-pin catalogue/BOM `0.0.257`).
+* `RUN-SLD-1` (`publishDeckHandout` : document + bakery optionnel) clos.
+* Train `0.0.257` : catalogue/BOM et lock publiés.

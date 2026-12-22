@@ -191,6 +191,6 @@ bakery, plantuml) et refuse un déploiement non prouvé.
   livraison multi-cible Pages/Netlify (digest/économie d'encre, zéro logique
   métier dans le runner) ; parité de tâches et preuve consommateur
 | 2
-| 🟡 IMPLÉMENTÉ S-072 — `alias(ws.plugins.document)` + tâche `publishDeckHandout` (`-Pdeck.source`, `-Pdeck.format=pdf|html`, `-Pdeck.targets=pages,netlify`) → `convertDocumentToPdf`/`convertDocumentToHtml` + `publishSite`/`publishSiteNetlify` ; aucune logique métier ; `help` + `--dry-run` VERTS, preuve CI à pousser
+| ✅ TERMINÉ (S-072+073, CI verte, re-pin 0.0.257)
 
 |===
